@@ -1,0 +1,1025 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Boba Stand Tycoon - Grade 4</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Comic Sans MS', 'Arial Rounded MT Bold', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .game-container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .stats-bar {
+            display: flex;
+            justify-content: space-around;
+            background: #fff3e0;
+            padding: 15px;
+            border-bottom: 3px solid #ff9800;
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-label {
+            font-size: 0.9em;
+            color: #666;
+            margin-bottom: 5px;
+        }
+
+        .stat-value {
+            font-size: 1.5em;
+            font-weight: bold;
+            color: #ff6b6b;
+        }
+
+        .game-screen {
+            padding: 30px;
+            min-height: 400px;
+        }
+
+        .screen {
+            display: none;
+        }
+
+        .screen.active {
+            display: block;
+        }
+
+        .button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.2em;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: transform 0.2s;
+            font-weight: bold;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+
+        .button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(0,0,0,0.3);
+        }
+
+        .button:active {
+            transform: translateY(0);
+        }
+
+        .button-secondary {
+            background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+        }
+
+        .intro-text {
+            font-size: 1.2em;
+            line-height: 1.8;
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        .weather-box {
+            background: linear-gradient(135deg, #89f7fe 0%, #66a6ff 100%);
+            padding: 20px;
+            border-radius: 15px;
+            margin: 20px 0;
+            color: white;
+            text-align: center;
+        }
+
+        .weather-icon {
+            font-size: 3em;
+            margin: 10px 0;
+        }
+
+        .inventory-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .inventory-item {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 10px;
+            border: 2px solid #dee2e6;
+        }
+
+        .inventory-item h3 {
+            color: #495057;
+            margin-bottom: 10px;
+        }
+
+        .inventory-amount {
+            font-size: 1.3em;
+            color: #28a745;
+            font-weight: bold;
+        }
+
+        .buy-section {
+            background: #fff9e6;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 15px 0;
+            border: 2px solid #ffd700;
+        }
+
+        .buy-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px;
+            background: white;
+            border-radius: 8px;
+            margin: 10px 0;
+        }
+
+        .buy-controls {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .quantity-input {
+            width: 60px;
+            padding: 8px;
+            font-size: 1.1em;
+            border: 2px solid #667eea;
+            border-radius: 5px;
+            text-align: center;
+        }
+
+        .math-problem {
+            background: linear-gradient(135deg, #ffeaa7 0%, #fdcb6e 100%);
+            padding: 25px;
+            border-radius: 15px;
+            margin: 20px 0;
+            border: 3px solid #f39c12;
+        }
+
+        .math-problem h3 {
+            color: #d63031;
+            margin-bottom: 15px;
+            font-size: 1.3em;
+        }
+
+        .math-question {
+            font-size: 1.2em;
+            margin: 15px 0;
+            color: #2d3436;
+            line-height: 1.6;
+        }
+
+        .answer-input {
+            width: 150px;
+            padding: 12px;
+            font-size: 1.3em;
+            border: 3px solid #667eea;
+            border-radius: 8px;
+            text-align: center;
+            margin: 10px;
+        }
+
+        .feedback {
+            padding: 15px;
+            border-radius: 10px;
+            margin: 15px 0;
+            font-size: 1.1em;
+            font-weight: bold;
+            text-align: center;
+        }
+
+        .feedback.correct {
+            background: #d4edda;
+            color: #155724;
+            border: 2px solid #28a745;
+        }
+
+        .feedback.incorrect {
+            background: #f8d7da;
+            color: #721c24;
+            border: 2px solid #dc3545;
+        }
+
+        .recipe-card {
+            background: linear-gradient(135deg, #ffeaa7 0%, #fdcb6e 100%);
+            padding: 20px;
+            border-radius: 15px;
+            margin: 15px 0;
+            border: 3px solid #f39c12;
+        }
+
+        .recipe-card h3 {
+            color: #d63031;
+            margin-bottom: 15px;
+        }
+
+        .ingredient-list {
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 10px 0;
+        }
+
+        .ingredient {
+            padding: 8px;
+            margin: 5px 0;
+            font-size: 1.1em;
+        }
+
+        .center-buttons {
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .day-report {
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+            padding: 25px;
+            border-radius: 15px;
+            margin: 20px 0;
+        }
+
+        .report-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px;
+            margin: 8px 0;
+            background: white;
+            border-radius: 8px;
+            font-size: 1.1em;
+        }
+
+        .report-item.profit {
+            background: #d4edda;
+            font-weight: bold;
+            font-size: 1.3em;
+        }
+
+        .stars {
+            color: #ffd700;
+            font-size: 1.5em;
+        }
+
+        .progress-message {
+            background: #e3f2fd;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 15px 0;
+            border-left: 5px solid #2196f3;
+            font-size: 1.1em;
+        }
+
+        .hint-box {
+            background: #fff3cd;
+            padding: 12px;
+            border-radius: 8px;
+            margin: 10px 0;
+            border-left: 4px solid #ffc107;
+            font-size: 0.95em;
+            color: #856404;
+        }
+
+        @media (max-width: 600px) {
+            .header h1 {
+                font-size: 1.8em;
+            }
+            
+            .stats-bar {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .game-screen {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="game-container">
+        <div class="header">
+            <h1>🧋 Boba Stand Tycoon 🧋</h1>
+            <p>Grade 4 Edition - Run your own boba shop!</p>
+        </div>
+
+        <div class="stats-bar">
+            <div class="stat">
+                <div class="stat-label">💰 Money</div>
+                <div class="stat-value" id="money">$100.00</div>
+            </div>
+            <div class="stat">
+                <div class="stat-label">📅 Day</div>
+                <div class="stat-value" id="day">1</div>
+            </div>
+            <div class="stat">
+                <div class="stat-label">⭐ Stars</div>
+                <div class="stat-value" id="stars">0</div>
+            </div>
+            <div class="stat">
+                <div class="stat-label">🎯 Accuracy</div>
+                <div class="stat-value" id="accuracy">100%</div>
+            </div>
+        </div>
+
+        <div class="game-screen">
+            <!-- Welcome Screen -->
+            <div id="welcome-screen" class="screen active">
+                <h2>Welcome to Boba Stand Tycoon! 🎉</h2>
+                <p class="intro-text">
+                    You've just opened your very own boba tea shop! Your goal is to make as much money as possible by:
+                </p>
+                <ul class="intro-text">
+                    <li>📦 Buying the right amount of supplies</li>
+                    <li>🧋 Making delicious boba drinks</li>
+                    <li>💵 Setting good prices</li>
+                    <li>🎓 Solving math problems to run your business</li>
+                </ul>
+                <p class="intro-text">
+                    Every correct answer earns you ⭐ stars! Collect stars to unlock new recipes and grow your business!
+                </p>
+                <p class="intro-text" style="font-weight: bold; color: #d63031;">
+                    You start with $100. Don't run out of money or it's game over!
+                </p>
+                <div class="center-buttons">
+                    <button class="button" onclick="game.startDay()">Start Day 1! 🚀</button>
+                </div>
+            </div>
+
+            <!-- Weather Screen -->
+            <div id="weather-screen" class="screen">
+                <h2>📰 Morning Forecast - Day <span id="current-day-weather">1</span></h2>
+                <div class="weather-box">
+                    <div class="weather-icon" id="weather-icon">☀️</div>
+                    <h3 id="weather-description">Sunny and Hot!</h3>
+                    <p id="weather-detail">Perfect boba weather!</p>
+                    <p style="font-size: 1.3em; margin-top: 10px;">
+                        Expected customers: <strong id="customer-forecast">15-20</strong>
+                    </p>
+                </div>
+                <div class="progress-message">
+                    <strong>💡 Business Tip:</strong> More customers mean you'll need more supplies! Plan carefully.
+                </div>
+                <div class="center-buttons">
+                    <button class="button" onclick="game.showSupplyShop()">Go to Supply Shop 🛒</button>
+                </div>
+            </div>
+
+            <!-- Supply Shop Screen -->
+            <div id="supply-screen" class="screen">
+                <h2>🛒 Supply Shop</h2>
+                <p class="intro-text">Buy the supplies you need for today. Each item has a price per unit.</p>
+                
+                <div class="inventory-grid">
+                    <div class="inventory-item">
+                        <h3>🧋 Tapioca Pearls</h3>
+                        <div class="inventory-amount" id="inv-pearls">0 cups</div>
+                    </div>
+                    <div class="inventory-item">
+                        <h3>🥛 Milk</h3>
+                        <div class="inventory-amount" id="inv-milk">0 cups</div>
+                    </div>
+                    <div class="inventory-item">
+                        <h3>🍵 Tea</h3>
+                        <div class="inventory-amount" id="inv-tea">0 cups</div>
+                    </div>
+                    <div class="inventory-item">
+                        <h3>🍓 Syrup</h3>
+                        <div class="inventory-amount" id="inv-syrup">0 cups</div>
+                    </div>
+                </div>
+
+                <div class="buy-section" id="buy-section">
+                    <!-- Will be populated by JavaScript -->
+                </div>
+
+                <div class="center-buttons">
+                    <button class="button" onclick="game.finishShopping()">Done Shopping ✓</button>
+                </div>
+            </div>
+
+            <!-- Math Problem Screen -->
+            <div id="math-screen" class="screen">
+                <h2>🧮 Math Challenge!</h2>
+                <div class="math-problem">
+                    <h3 id="math-title">Calculate Your Cost</h3>
+                    <div class="math-question" id="math-question"></div>
+                    <div class="hint-box" id="math-hint"></div>
+                    <div style="text-align: center; margin: 20px 0;">
+                        <input type="number" class="answer-input" id="math-answer" placeholder="?">
+                        <div>
+                            <button class="button" onclick="game.checkMathAnswer()" style="margin-top: 10px;">Submit Answer ✓</button>
+                        </div>
+                    </div>
+                    <div id="math-feedback"></div>
+                </div>
+            </div>
+
+            <!-- Recipe Screen -->
+            <div id="recipe-screen" class="screen">
+                <h2>👨‍🍳 Make Your Boba!</h2>
+                <p class="intro-text">Time to mix up some delicious drinks! Follow the recipe and answer the questions.</p>
+                
+                <div class="recipe-card">
+                    <h3>🧋 Classic Milk Tea Recipe</h3>
+                    <div class="ingredient-list">
+                        <div class="ingredient">🍵 <strong>2/4</strong> cup of tea</div>
+                        <div class="ingredient">🥛 <strong>1/4</strong> cup of milk</div>
+                        <div class="ingredient">🧋 <strong>1/4</strong> cup of tapioca pearls</div>
+                    </div>
+                    <p style="margin-top: 15px; font-size: 1.1em;">
+                        This recipe makes <strong>1 drink</strong>
+                    </p>
+                </div>
+
+                <div class="math-problem">
+                    <h3>🧮 Recipe Math Challenge!</h3>
+                    <div class="math-question" id="recipe-question"></div>
+                    <div class="hint-box" id="recipe-hint"></div>
+                    <div style="text-align: center; margin: 20px 0;">
+                        <input type="text" class="answer-input" id="recipe-answer" placeholder="?">
+                        <div>
+                            <button class="button" onclick="game.checkRecipeAnswer()" style="margin-top: 10px;">Submit Answer ✓</button>
+                        </div>
+                    </div>
+                    <div id="recipe-feedback"></div>
+                </div>
+            </div>
+
+            <!-- Selling Screen -->
+            <div id="selling-screen" class="screen">
+                <h2>💵 Set Your Price!</h2>
+                <p class="intro-text">You're selling Classic Milk Tea today. What price will you charge?</p>
+                
+                <div class="progress-message">
+                    <strong>💡 Pricing Tips:</strong>
+                    <ul style="margin-top: 10px; margin-left: 20px;">
+                        <li>Most boba shops charge between $4.00 and $6.00</li>
+                        <li>Higher prices = more profit per drink, but fewer customers</li>
+                        <li>Lower prices = more customers, but less profit per drink</li>
+                    </ul>
+                </div>
+
+                <div class="math-problem">
+                    <h3>💰 Calculate Your Total Sales</h3>
+                    <div class="math-question" id="price-question"></div>
+                    <div class="hint-box" id="price-hint"></div>
+                    <div style="text-align: center; margin: 20px 0;">
+                        <input type="number" step="0.01" class="answer-input" id="price-answer" placeholder="$?.??">
+                        <div>
+                            <button class="button" onclick="game.checkPriceAnswer()" style="margin-top: 10px;">Submit Answer ✓</button>
+                        </div>
+                    </div>
+                    <div id="price-feedback"></div>
+                </div>
+            </div>
+
+            <!-- Day Report Screen -->
+            <div id="report-screen" class="screen">
+                <h2>📊 End of Day Report</h2>
+                <div class="day-report">
+                    <h3 style="text-align: center; margin-bottom: 20px;">Day <span id="report-day">1</span> Results</h3>
+                    
+                    <div class="report-item">
+                        <span>🧋 Drinks Sold:</span>
+                        <span id="report-drinks">0</span>
+                    </div>
+                    <div class="report-item">
+                        <span>💵 Revenue (Money In):</span>
+                        <span id="report-revenue">$0.00</span>
+                    </div>
+                    <div class="report-item">
+                        <span>💸 Expenses (Money Out):</span>
+                        <span id="report-expenses">$0.00</span>
+                    </div>
+                    <div class="report-item profit">
+                        <span>💰 Profit (Revenue - Expenses):</span>
+                        <span id="report-profit">$0.00</span>
+                    </div>
+                    <div class="report-item">
+                        <span>🎯 Math Problems Correct:</span>
+                        <span id="report-correct">0/0</span>
+                    </div>
+                    <div class="report-item">
+                        <span>⭐ Stars Earned Today:</span>
+                        <span id="report-stars-earned" class="stars">0 ⭐</span>
+                    </div>
+                </div>
+
+                <div id="day-message" class="progress-message"></div>
+
+                <div class="center-buttons" id="report-buttons">
+                    <button class="button" onclick="game.nextDay()">Continue to Day <span id="next-day-num">2</span> →</button>
+                </div>
+            </div>
+
+            <!-- Game Over Screen -->
+            <div id="gameover-screen" class="screen">
+                <h2>Game Over!</h2>
+                <div class="day-report">
+                    <h3 style="text-align: center; margin-bottom: 20px;">Final Results</h3>
+                    
+                    <div class="report-item">
+                        <span>📅 Days Survived:</span>
+                        <span id="final-days">0</span>
+                    </div>
+                    <div class="report-item">
+                        <span>💰 Final Money:</span>
+                        <span id="final-money">$0.00</span>
+                    </div>
+                    <div class="report-item">
+                        <span>⭐ Total Stars:</span>
+                        <span id="final-stars" class="stars">0 ⭐</span>
+                    </div>
+                    <div class="report-item">
+                        <span>🎯 Overall Accuracy:</span>
+                        <span id="final-accuracy">100%</span>
+                    </div>
+                </div>
+
+                <div id="gameover-message" class="progress-message"></div>
+
+                <div class="center-buttons">
+                    <button class="button" onclick="game.restart()">Play Again! 🔄</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const game = {
+            // Game state
+            money: 100,
+            day: 1,
+            stars: 0,
+            inventory: {
+                pearls: 0,
+                milk: 0,
+                tea: 0,
+                syrup: 0
+            },
+            supplies: {
+                pearls: { name: 'Tapioca Pearls', price: 3, unit: 'cup', emoji: '🧋' },
+                milk: { name: 'Milk', price: 4, unit: 'cup', emoji: '🥛' },
+                tea: { name: 'Tea', price: 2, unit: 'cup', emoji: '🍵' },
+                syrup: { name: 'Syrup', price: 5, unit: 'cup', emoji: '🍓' }
+            },
+            purchasedToday: {},
+            currentMathProblem: null,
+            todayExpenses: 0,
+            todayRevenue: 0,
+            correctAnswers: 0,
+            totalProblems: 0,
+            customers: 0,
+            drinksSold: 0,
+            starsEarnedToday: 0,
+
+            // Start the day
+            startDay() {
+                this.showScreen('weather-screen');
+                document.getElementById('current-day-weather').textContent = this.day;
+                
+                // Generate weather
+                const weathers = [
+                    { icon: '☀️', desc: 'Sunny and Hot!', detail: 'Perfect boba weather!', customers: [15, 20] },
+                    { icon: '⛅', desc: 'Partly Cloudy', detail: 'Nice day for a cool drink!', customers: [12, 18] },
+                    { icon: '🌧️', desc: 'Rainy Day', detail: 'Fewer people out today.', customers: [8, 12] },
+                    { icon: '🌤️', desc: 'Warm and Breezy', detail: 'Great day for business!', customers: [14, 19] }
+                ];
+                
+                const weather = weathers[Math.floor(Math.random() * weathers.length)];
+                document.getElementById('weather-icon').textContent = weather.icon;
+                document.getElementById('weather-description').textContent = weather.desc;
+                document.getElementById('weather-detail').textContent = weather.detail;
+                document.getElementById('customer-forecast').textContent = 
+                    `${weather.customers[0]}-${weather.customers[1]}`;
+                
+                this.customers = Math.floor(Math.random() * 
+                    (weather.customers[1] - weather.customers[0] + 1)) + weather.customers[0];
+                
+                // Reset daily stats
+                this.todayExpenses = 0;
+                this.todayRevenue = 0;
+                this.purchasedToday = {};
+                this.starsEarnedToday = 0;
+            },
+
+            // Show supply shop
+            showSupplyShop() {
+                this.showScreen('supply-screen');
+                this.updateInventoryDisplay();
+                
+                const buySection = document.getElementById('buy-section');
+                buySection.innerHTML = '<h3>What do you want to buy?</h3>';
+                
+                for (let item in this.supplies) {
+                    const supply = this.supplies[item];
+                    const div = document.createElement('div');
+                    div.className = 'buy-item';
+                    div.innerHTML = `
+                        <div>
+                            <strong>${supply.emoji} ${supply.name}</strong>
+                            <div style="color: #666; font-size: 0.9em;">$${supply.price.toFixed(2)} per ${supply.unit}</div>
+                        </div>
+                        <div class="buy-controls">
+                            <input type="number" class="quantity-input" id="qty-${item}" 
+                                   min="0" max="50" value="0" onchange="game.updatePurchase('${item}')">
+                            <span style="margin-left: 10px;">= <strong id="cost-${item}">$0.00</strong></span>
+                            <button class="button" style="padding: 8px 15px; font-size: 0.9em;" 
+                                    onclick="game.buyItem('${item}')">Buy</button>
+                        </div>
+                    `;
+                    buySection.appendChild(div);
+                }
+            },
+
+            updatePurchase(item) {
+                const qty = parseInt(document.getElementById(`qty-${item}`).value) || 0;
+                const cost = qty * this.supplies[item].price;
+                document.getElementById(`cost-${item}`).textContent = `$${cost.toFixed(2)}`;
+            },
+
+            buyItem(item) {
+                const qtyInput = document.getElementById(`qty-${item}`);
+                const qty = parseInt(qtyInput.value) || 0;
+                
+                if (qty <= 0) {
+                    alert('Please enter a quantity greater than 0!');
+                    return;
+                }
+                
+                const supply = this.supplies[item];
+                
+                // Create math problem
+                this.currentMathProblem = {
+                    type: 'multiplication',
+                    item: item,
+                    quantity: qty,
+                    price: supply.price,
+                    answer: qty * supply.price
+                };
+                
+                this.showScreen('math-screen');
+                document.getElementById('math-title').textContent = `Calculate Your Cost 🧮`;
+                document.getElementById('math-question').innerHTML = `
+                    You want to buy <strong>${qty}</strong> ${supply.unit}${qty > 1 ? 's' : ''} of <strong>${supply.name}</strong>.<br>
+                    Each ${supply.unit} costs <strong>$${supply.price.toFixed(2)}</strong>.<br><br>
+                    <strong>How much will you spend in total?</strong>
+                `;
+                document.getElementById('math-hint').textContent = 
+                    `💡 Hint: Multiply ${qty} × $${supply.price.toFixed(2)}`;
+                document.getElementById('math-answer').value = '';
+                document.getElementById('math-feedback').innerHTML = '';
+            },
+
+            checkMathAnswer() {
+                const userAnswer = parseFloat(document.getElementById('math-answer').value);
+                const problem = this.currentMathProblem;
+                this.totalProblems++;
+                
+                const feedback = document.getElementById('math-feedback');
+                
+                if (Math.abs(userAnswer - problem.answer) < 0.01) {
+                    // Correct!
+                    this.correctAnswers++;
+                    this.stars++;
+                    this.starsEarnedToday++;
+                    
+                    feedback.className = 'feedback correct';
+                    feedback.innerHTML = `
+                        ✓ Correct! ${problem.quantity} × $${problem.price.toFixed(2)} = $${problem.answer.toFixed(2)}<br>
+                        You earned a star! ⭐
+                    `;
+                    
+                    // Execute purchase
+                    const cost = problem.answer;
+                    if (this.money >= cost) {
+                        this.money -= cost;
+                        this.inventory[problem.item] += problem.quantity;
+                        this.todayExpenses += cost;
+                        
+                        setTimeout(() => {
+                            this.showSupplyShop();
+                        }, 2000);
+                    } else {
+                        alert("You don't have enough money!");
+                        this.showSupplyShop();
+                    }
+                } else {
+                    feedback.className = 'feedback incorrect';
+                    feedback.innerHTML = `
+                        ✗ Not quite right. Try again!<br>
+                        Remember: ${problem.quantity} × $${problem.price.toFixed(2)}
+                    `;
+                }
+                
+                this.updateStats();
+            },
+
+            finishShopping() {
+                // Check if they have enough supplies
+                if (this.inventory.pearls < 10 || this.inventory.milk < 10 || this.inventory.tea < 10) {
+                    if (!confirm("You have very few supplies. Are you sure you're done shopping?")) {
+                        return;
+                    }
+                }
+                
+                this.showRecipeScreen();
+            },
+
+            showRecipeScreen() {
+                this.showScreen('recipe-screen');
+                
+                // Random recipe question
+                const questions = [
+                    {
+                        question: `The recipe uses <strong>2/4 cup</strong> of tea.<br><br>Is 2/4 the same as 1/2?<br>(Type "yes" or "no")`,
+                        answer: 'yes',
+                        hint: '💡 Hint: Think about equivalent fractions. 2÷2 = 1 and 4÷2 = 2',
+                        explanation: '2/4 = 1/2 because if you divide both the top and bottom by 2, you get 1/2!'
+                    },
+                    {
+                        question: `You need to make <strong>3 drinks</strong>.<br>Each drink needs <strong>1/4 cup</strong> of milk.<br><br>How many fourths of milk do you need total?<br>(Just type the number, like 3)`,
+                        answer: '3',
+                        hint: '💡 Hint: 1/4 + 1/4 + 1/4 = ?/4',
+                        explanation: '1/4 + 1/4 + 1/4 = 3/4 cups of milk!'
+                    },
+                    {
+                        question: `Each drink uses 1/4 cup of tapioca pearls.<br>You make <strong>4 drinks</strong>.<br><br>How many cups of pearls in total?<br>(Type a whole number)`,
+                        answer: '1',
+                        hint: '💡 Hint: 1/4 + 1/4 + 1/4 + 1/4 = 4/4 = ?',
+                        explanation: '4/4 = 1 whole cup! Four quarters make one whole.'
+                    }
+                ];
+                
+                const q = questions[Math.floor(Math.random() * questions.length)];
+                this.currentMathProblem = {
+                    type: 'recipe',
+                    question: q.question,
+                    answer: q.answer,
+                    explanation: q.explanation
+                };
+                
+                document.getElementById('recipe-question').innerHTML = q.question;
+                document.getElementById('recipe-hint').textContent = q.hint;
+                document.getElementById('recipe-answer').value = '';
+                document.getElementById('recipe-feedback').innerHTML = '';
+            },
+
+            checkRecipeAnswer() {
+                const userAnswer = document.getElementById('recipe-answer').value.toLowerCase().trim();
+                const problem = this.currentMathProblem;
+                this.totalProblems++;
+                
+                const feedback = document.getElementById('recipe-feedback');
+                
+                if (userAnswer === problem.answer) {
+                    this.correctAnswers++;
+                    this.stars++;
+                    this.starsEarnedToday++;
+                    
+                    feedback.className = 'feedback correct';
+                    feedback.innerHTML = `
+                        ✓ Excellent! ${problem.explanation}<br>
+                        You earned a star! ⭐
+                    `;
+                    
+                    setTimeout(() => {
+                        this.showSellingScreen();
+                    }, 2500);
+                } else {
+                    feedback.className = 'feedback incorrect';
+                    feedback.innerHTML = `✗ Not quite. Think about it carefully and try again!`;
+                }
+                
+                this.updateStats();
+            },
+
+            showSellingScreen() {
+                this.showScreen('selling-screen');
+                
+                // Determine number of drinks we can make based on inventory
+                const maxDrinks = Math.min(
+                    Math.floor(this.inventory.pearls / 0.25),
+                    Math.floor(this.inventory.milk / 0.25),
+                    Math.floor(this.inventory.tea / 0.5)
+                );
+                
+                this.drinksSold = Math.min(this.customers, maxDrinks);
+                
+                // Random pricing question
+                const price = (Math.random() * 2 + 4).toFixed(2); // $4.00 - $6.00
+                
+                this.currentMathProblem = {
+                    type: 'pricing',
+                    price: parseFloat(price),
+                    quantity: this.drinksSold,
+                    answer: parseFloat(price) * this.drinksSold
+                };
+                
+                document.getElementById('price-question').innerHTML = `
+                    You're selling each Classic Milk Tea for <strong>$${price}</strong>.<br>
+                    You sold <strong>${this.drinksSold}</strong> drinks today.<br><br>
+                    <strong>What is your total revenue (money earned)?</strong>
+                `;
+                document.getElementById('price-hint').textContent = 
+                    `💡 Hint: Multiply $${price} × ${this.drinksSold}`;
+                document.getElementById('price-answer').value = '';
+                document.getElementById('price-feedback').innerHTML = '';
+            },
+
+            checkPriceAnswer() {
+                const userAnswer = parseFloat(document.getElementById('price-answer').value);
+                const problem = this.currentMathProblem;
+                this.totalProblems++;
+                
+                const feedback = document.getElementById('price-feedback');
+                
+                if (Math.abs(userAnswer - problem.answer) < 0.01) {
+                    this.correctAnswers++;
+                    this.stars++;
+                    this.starsEarnedToday++;
+                    this.todayRevenue = problem.answer;
+                    
+                    feedback.className = 'feedback correct';
+                    feedback.innerHTML = `
+                        ✓ Perfect! $${problem.price.toFixed(2)} × ${problem.quantity} = $${problem.answer.toFixed(2)}<br>
+                        You earned a star! ⭐
+                    `;
+                    
+                    // Update money
+                    this.money += this.todayRevenue;
+                    
+                    // Use up inventory
+                    this.inventory.pearls -= this.drinksSold * 0.25;
+                    this.inventory.milk -= this.drinksSold * 0.25;
+                    this.inventory.tea -= this.drinksSold * 0.5;
+                    
+                    setTimeout(() => {
+                        this.showDayReport();
+                    }, 2000);
+                } else {
+                    feedback.className = 'feedback incorrect';
+                    feedback.innerHTML = `✗ Not quite right. Try again!`;
+                }
+                
+                this.updateStats();
+            },
+
+            showDayReport() {
+                this.showScreen('report-screen');
+                
+                const profit = this.todayRevenue - this.todayExpenses;
+                
+                document.getElementById('report-day').textContent = this.day;
+                document.getElementById('report-drinks').textContent = this.drinksSold;
+                document.getElementById('report-revenue').textContent = `$${this.todayRevenue.toFixed(2)}`;
+                document.getElementById('report-expenses').textContent = `$${this.todayExpenses.toFixed(2)}`;
+                document.getElementById('report-profit').textContent = `$${profit.toFixed(2)}`;
+                document.getElementById('report-correct').textContent = 
+                    `${this.correctAnswers}/${this.totalProblems}`;
+                document.getElementById('report-stars-earned').textContent = `${this.starsEarnedToday} ⭐`;
+                document.getElementById('next-day-num').textContent = this.day + 1;
+                
+                const message = document.getElementById('day-message');
+                if (profit > 50) {
+                    message.innerHTML = `<strong>🎉 Amazing job!</strong> You made great profit today! Keep it up!`;
+                } else if (profit > 0) {
+                    message.innerHTML = `<strong>👍 Good work!</strong> You made a profit. Try to buy smarter tomorrow!`;
+                } else {
+                    message.innerHTML = `<strong>😬 Uh oh!</strong> You lost money today. Be more careful with expenses tomorrow!`;
+                }
+                
+                // Check for game over
+                if (this.money < 20) {
+                    document.getElementById('report-buttons').innerHTML = `
+                        <button class="button" onclick="game.showGameOver()">See Final Results</button>
+                    `;
+                    message.innerHTML = `<strong>⚠️ Warning!</strong> You're running low on money! This might be your last day...`;
+                }
+            },
+
+            nextDay() {
+                this.day++;
+                this.updateStats();
+                
+                if (this.money < 20) {
+                    this.showGameOver();
+                } else {
+                    this.startDay();
+                }
+            },
+
+            showGameOver() {
+                this.showScreen('gameover-screen');
+                
+                document.getElementById('final-days').textContent = this.day;
+                document.getElementById('final-money').textContent = `$${this.money.toFixed(2)}`;
+                document.getElementById('final-stars').textContent = `${this.stars} ⭐`;
+                document.getElementById('final-accuracy').textContent = 
+                    `${Math.round((this.correctAnswers / this.totalProblems) * 100)}%`;
+                
+                const message = document.getElementById('gameover-message');
+                if (this.stars >= 20) {
+                    message.innerHTML = `<strong>🏆 Incredible!</strong> You're a math and business genius! You survived ${this.day} days!`;
+                } else if (this.stars >= 10) {
+                    message.innerHTML = `<strong>🌟 Great job!</strong> You did really well! You survived ${this.day} days!`;
+                } else {
+                    message.innerHTML = `<strong>💪 Nice try!</strong> Keep practicing your math skills and try again!`;
+                }
+            },
+
+            restart() {
+                this.money = 100;
+                this.day = 1;
+                this.stars = 0;
+                this.inventory = { pearls: 0, milk: 0, tea: 0, syrup: 0 };
+                this.correctAnswers = 0;
+                this.totalProblems = 0;
+                this.updateStats();
+                this.showScreen('welcome-screen');
+            },
+
+            showScreen(screenId) {
+                document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+                document.getElementById(screenId).classList.add('active');
+            },
+
+            updateStats() {
+                document.getElementById('money').textContent = `$${this.money.toFixed(2)}`;
+                document.getElementById('day').textContent = this.day;
+                document.getElementById('stars').textContent = this.stars;
+                const accuracy = this.totalProblems > 0 
+                    ? Math.round((this.correctAnswers / this.totalProblems) * 100)
+                    : 100;
+                document.getElementById('accuracy').textContent = `${accuracy}%`;
+            },
+
+            updateInventoryDisplay() {
+                document.getElementById('inv-pearls').textContent = `${this.inventory.pearls.toFixed(1)} cups`;
+                document.getElementById('inv-milk').textContent = `${this.inventory.milk.toFixed(1)} cups`;
+                document.getElementById('inv-tea').textContent = `${this.inventory.tea.toFixed(1)} cups`;
+                document.getElementById('inv-syrup').textContent = `${this.inventory.syrup.toFixed(1)} cups`;
+            }
+        };
+
+        // Allow Enter key to submit answers
+        document.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                const mathAnswer = document.getElementById('math-answer');
+                const recipeAnswer = document.getElementById('recipe-answer');
+                const priceAnswer = document.getElementById('price-answer');
+                
+                if (mathAnswer && mathAnswer === document.activeElement) {
+                    game.checkMathAnswer();
+                } else if (recipeAnswer && recipeAnswer === document.activeElement) {
+                    game.checkRecipeAnswer();
+                } else if (priceAnswer && priceAnswer === document.activeElement) {
+                    game.checkPriceAnswer();
+                }
+            }
+        });
+
+        // Initialize
+        game.updateStats();
+    </script>
+</body>
+</html>
