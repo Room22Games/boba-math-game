@@ -19,7 +19,7 @@
         }
 
         .game-container {
-            max-width: 900px;
+            max-width: 950px;
             margin: 0 auto;
             background: white;
             border-radius: 20px;
@@ -63,6 +63,33 @@
             color: #ff6b6b;
         }
 
+        .progress-bar-container {
+            background: #e0e0e0;
+            border-radius: 10px;
+            height: 10px;
+            margin-top: 5px;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            background: linear-gradient(135deg, #ffd700 0%, #ffed4e 100%);
+            height: 100%;
+            transition: width 0.5s ease;
+        }
+
+        .unlock-banner {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px;
+            text-align: center;
+            font-size: 1.1em;
+            border-bottom: 3px solid #4c5fd7;
+        }
+
+        .unlock-banner strong {
+            color: #ffd700;
+        }
+
         .game-screen {
             padding: 30px;
             min-height: 400px;
@@ -98,8 +125,9 @@
             transform: translateY(0);
         }
 
-        .button-secondary {
-            background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+        .button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
         }
 
         .intro-text {
@@ -123,62 +151,309 @@
             margin: 10px 0;
         }
 
-        .inventory-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 15px;
+        .recipe-card {
+            background: linear-gradient(135deg, #ffeaa7 0%, #fdcb6e 100%);
+            padding: 25px;
+            border-radius: 15px;
+            margin: 20px 0;
+            border: 3px solid #f39c12;
+        }
+
+        .recipe-card h3 {
+            color: #d63031;
+            margin-bottom: 15px;
+            font-size: 1.5em;
+            text-align: center;
+        }
+
+        .recipe-ingredients {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 15px 0;
+        }
+
+        .recipe-ingredient {
+            font-size: 1.3em;
+            padding: 10px;
+            margin: 8px 0;
+            border-left: 4px solid #f39c12;
+            padding-left: 15px;
+        }
+
+        .recipe-note {
+            text-align: center;
+            font-size: 1.2em;
+            margin-top: 15px;
+            padding: 15px;
+            background: rgba(255,255,255,0.5);
+            border-radius: 10px;
+            font-weight: bold;
+        }
+
+        .recipe-locked {
+            opacity: 0.5;
+            position: relative;
+        }
+
+        .lock-overlay {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 3em;
+            color: #666;
+        }
+
+        .shopping-cart {
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 20px;
             margin: 20px 0;
         }
 
-        .inventory-item {
-            background: #f8f9fa;
-            padding: 15px;
+        .cart-item {
+            background: white;
+            padding: 20px;
+            margin: 15px 0;
             border-radius: 10px;
             border: 2px solid #dee2e6;
         }
 
-        .inventory-item h3 {
-            color: #495057;
-            margin-bottom: 10px;
+        .cart-item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
         }
 
-        .inventory-amount {
+        .cart-item-name {
             font-size: 1.3em;
+            font-weight: bold;
+            color: #495057;
+        }
+
+        .cart-item-price {
+            font-size: 1.1em;
             color: #28a745;
             font-weight: bold;
         }
 
-        .buy-section {
-            background: #fff9e6;
-            padding: 20px;
-            border-radius: 10px;
+        .quantity-selector {
+            display: flex;
+            align-items: center;
+            gap: 15px;
             margin: 15px 0;
-            border: 2px solid #ffd700;
         }
 
-        .buy-item {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 15px;
+        .qty-button {
+            width: 50px;
+            height: 50px;
+            font-size: 1.5em;
+            border: 2px solid #667eea;
             background: white;
-            border-radius: 8px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: bold;
+            color: #667eea;
+        }
+
+        .qty-button:hover {
+            background: #667eea;
+            color: white;
+        }
+
+        .qty-display {
+            font-size: 2em;
+            font-weight: bold;
+            min-width: 60px;
+            text-align: center;
+            color: #667eea;
+        }
+
+        .cart-total-box {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            text-align: center;
+        }
+
+        .inventory-reminder {
+            background: #e3f2fd;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 15px 0;
+            border-left: 5px solid #2196f3;
+        }
+
+        .inventory-reminder h4 {
+            margin-bottom: 10px;
+            color: #1976d2;
+        }
+
+        .inventory-line {
+            font-size: 1.1em;
+            padding: 5px 0;
+            color: #333;
+        }
+
+        .current-inventory-box {
+            background: #fff3cd;
+            border: 2px solid #ffc107;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 15px 0;
+        }
+
+        .current-inventory-box h4 {
+            color: #856404;
+            margin-bottom: 10px;
+        }
+
+        .inventory-item-line {
+            padding: 5px 0;
+            font-size: 1.1em;
+            color: #856404;
+        }
+
+        .fraction-cups-container {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin: 30px 0;
+            flex-wrap: wrap;
+        }
+
+        .fraction-cup {
+            text-align: center;
+        }
+
+        .cup-visual {
+            width: 120px;
+            height: 200px;
+            border: 4px solid #333;
+            border-radius: 0 0 15px 15px;
+            position: relative;
+            background: white;
+            margin: 0 auto 10px;
+            overflow: hidden;
+        }
+
+        .cup-fill {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            transition: height 0.5s ease;
+        }
+
+        .cup-markers {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+        }
+
+        .cup-marker {
+            position: absolute;
+            left: 0;
+            right: 0;
+            border-top: 2px dashed #999;
+            font-size: 0.8em;
+            color: #666;
+        }
+
+        .cup-label {
+            font-size: 1.2em;
+            font-weight: bold;
+            color: #333;
             margin: 10px 0;
         }
 
-        .buy-controls {
-            display: flex;
-            gap: 10px;
-            align-items: center;
+        .cup-amount {
+            font-size: 1.5em;
+            font-weight: bold;
+            color: #f5576c;
         }
 
-        .quantity-input {
-            width: 60px;
-            padding: 8px;
-            font-size: 1.1em;
-            border: 2px solid #667eea;
-            border-radius: 5px;
+        .add-ingredient-btn {
+            margin-top: 15px;
+            padding: 10px 20px;
+            font-size: 1em;
+        }
+
+        .price-slider-container {
+            background: linear-gradient(135deg, #ffeaa7 0%, #fdcb6e 100%);
+            padding: 30px;
+            border-radius: 15px;
+            margin: 20px 0;
+            border: 3px solid #f39c12;
+        }
+
+        .price-display {
             text-align: center;
+            font-size: 3em;
+            font-weight: bold;
+            color: #d63031;
+            margin: 20px 0;
+        }
+
+        .slider {
+            width: 100%;
+            height: 15px;
+            border-radius: 10px;
+            background: #dfe6e9;
+            outline: none;
+            margin: 20px 0;
+        }
+
+        .slider::-webkit-slider-thumb {
+            appearance: none;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: #667eea;
+            cursor: pointer;
+        }
+
+        .slider::-moz-range-thumb {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: #667eea;
+            cursor: pointer;
+        }
+
+        .price-labels {
+            display: flex;
+            justify-content: space-between;
+            font-size: 1.1em;
+            color: #666;
+            margin-top: 10px;
+        }
+
+        .revenue-preview {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            text-align: center;
+        }
+
+        .revenue-calc {
+            font-size: 1.3em;
+            margin: 10px 0;
+        }
+
+        .revenue-amount {
+            font-size: 2em;
+            font-weight: bold;
+            color: #28a745;
+            margin: 10px 0;
         }
 
         .math-problem {
@@ -233,30 +508,17 @@
             border: 2px solid #dc3545;
         }
 
-        .recipe-card {
-            background: linear-gradient(135deg, #ffeaa7 0%, #fdcb6e 100%);
+        .warning-box {
+            background: #fff3cd;
+            border: 3px solid #ffc107;
             padding: 20px;
-            border-radius: 15px;
-            margin: 15px 0;
-            border: 3px solid #f39c12;
-        }
-
-        .recipe-card h3 {
-            color: #d63031;
-            margin-bottom: 15px;
-        }
-
-        .ingredient-list {
-            background: white;
-            padding: 15px;
             border-radius: 10px;
-            margin: 10px 0;
+            margin: 20px 0;
         }
 
-        .ingredient {
-            padding: 8px;
-            margin: 5px 0;
-            font-size: 1.1em;
+        .warning-box h3 {
+            color: #856404;
+            margin-bottom: 10px;
         }
 
         .center-buttons {
@@ -264,11 +526,23 @@
             margin: 20px 0;
         }
 
-        .button-group {
-            display: flex;
-            gap: 15px;
-            justify-content: center;
-            flex-wrap: wrap;
+        .hint-box {
+            background: #fff3cd;
+            padding: 12px;
+            border-radius: 8px;
+            margin: 10px 0;
+            border-left: 4px solid #ffc107;
+            font-size: 0.95em;
+            color: #856404;
+        }
+
+        .progress-message {
+            background: #e3f2fd;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 15px 0;
+            border-left: 5px solid #2196f3;
+            font-size: 1.1em;
         }
 
         .day-report {
@@ -294,28 +568,48 @@
             font-size: 1.3em;
         }
 
-        .stars {
-            color: #ffd700;
-            font-size: 1.5em;
-        }
-
-        .progress-message {
-            background: #e3f2fd;
+        .report-section {
+            background: white;
             padding: 15px;
             border-radius: 10px;
             margin: 15px 0;
-            border-left: 5px solid #2196f3;
-            font-size: 1.1em;
         }
 
-        .hint-box {
-            background: #fff3cd;
-            padding: 12px;
-            border-radius: 8px;
-            margin: 10px 0;
-            border-left: 4px solid #ffc107;
-            font-size: 0.95em;
-            color: #856404;
+        .report-section h4 {
+            color: #495057;
+            margin-bottom: 10px;
+        }
+
+        .leftover-item {
+            padding: 8px;
+            margin: 5px 0;
+            font-size: 1.1em;
+            color: #666;
+        }
+
+        .unlock-message {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 15px;
+            margin: 20px 0;
+            text-align: center;
+            border: 4px solid #ffd700;
+        }
+
+        .unlock-message h3 {
+            font-size: 2em;
+            margin-bottom: 15px;
+            color: #ffd700;
+        }
+
+        .win-screen {
+            text-align: center;
+        }
+
+        .win-trophy {
+            font-size: 5em;
+            margin: 20px 0;
         }
 
         @media (max-width: 600px) {
@@ -324,12 +618,15 @@
             }
             
             .stats-bar {
-                flex-direction: column;
-                gap: 10px;
+                flex-wrap: wrap;
             }
             
             .game-screen {
                 padding: 15px;
+            }
+
+            .fraction-cups-container {
+                flex-direction: column;
             }
         }
     </style>
@@ -338,13 +635,17 @@
     <div class="game-container">
         <div class="header">
             <h1>🧋 Boba Stand Tycoon 🧋</h1>
-            <p>Grade 4 Edition - Run your own boba shop!</p>
+            <p>Grade 4 Edition - Unlock New Recipes!</p>
+        </div>
+
+        <div id="unlock-banner" class="unlock-banner" style="display: none;">
+            Next unlock at <strong id="next-unlock-stars">10</strong> stars!
         </div>
 
         <div class="stats-bar">
             <div class="stat">
                 <div class="stat-label">💰 Money</div>
-                <div class="stat-value" id="money">$100.00</div>
+                <div class="stat-value" id="money">$100</div>
             </div>
             <div class="stat">
                 <div class="stat-label">📅 Day</div>
@@ -352,7 +653,10 @@
             </div>
             <div class="stat">
                 <div class="stat-label">⭐ Stars</div>
-                <div class="stat-value" id="stars">0</div>
+                <div class="stat-value" id="stars">0/30</div>
+                <div class="progress-bar-container">
+                    <div class="progress-bar" id="stars-progress" style="width: 0%"></div>
+                </div>
             </div>
             <div class="stat">
                 <div class="stat-label">🎯 Accuracy</div>
@@ -364,23 +668,40 @@
             <!-- Welcome Screen -->
             <div id="welcome-screen" class="screen active">
                 <h2>Welcome to Boba Stand Tycoon! 🎉</h2>
+                <div class="intro-text">
+                    <strong>Your Mission:</strong> Earn <strong>30 stars ⭐</strong> to become a Boba Master!
+                </div>
                 <p class="intro-text">
-                    You've just opened your very own boba tea shop! Your goal is to make as much money as possible by:
+                    As you earn stars, you'll unlock new recipes with different fractions:
                 </p>
-                <ul class="intro-text">
-                    <li>📦 Buying the right amount of supplies</li>
-                    <li>🧋 Making delicious boba drinks</li>
-                    <li>💵 Setting good prices</li>
-                    <li>🎓 Solving math problems to run your business</li>
-                </ul>
-                <p class="intro-text">
-                    Every correct answer earns you ⭐ stars! Collect stars to unlock new recipes and grow your business!
-                </p>
+                <div class="recipe-card">
+                    <h3>🧋 Recipe 1: Classic Milk Tea</h3>
+                    <div class="recipe-ingredients">
+                        <div class="recipe-ingredient">✓ Available Now!</div>
+                        <div class="recipe-ingredient">Practice: Fourths (1/4) and Halves (1/2)</div>
+                    </div>
+                </div>
+                <div class="recipe-card recipe-locked">
+                    <div class="lock-overlay">🔒</div>
+                    <h3>🧋 Recipe 2: Taro Special</h3>
+                    <div class="recipe-ingredients">
+                        <div class="recipe-ingredient">Unlock at 10 stars ⭐</div>
+                        <div class="recipe-ingredient">Practice: Thirds (1/3)</div>
+                    </div>
+                </div>
+                <div class="recipe-card recipe-locked">
+                    <div class="lock-overlay">🔒</div>
+                    <h3>🧋 Recipe 3: Fruit Fusion</h3>
+                    <div class="recipe-ingredients">
+                        <div class="recipe-ingredient">Unlock at 20 stars ⭐</div>
+                        <div class="recipe-ingredient">Practice: Mixed Fractions!</div>
+                    </div>
+                </div>
                 <p class="intro-text" style="font-weight: bold; color: #d63031;">
-                    You start with $100. Don't run out of money or it's game over!
+                    Starting money: $100 - Use it wisely!
                 </p>
                 <div class="center-buttons">
-                    <button class="button" onclick="game.startDay()">Start Day 1! 🚀</button>
+                    <button class="button" onclick="game.startDay()">Start Your Journey! 🚀</button>
                 </div>
             </div>
 
@@ -395,52 +716,65 @@
                         Expected customers: <strong id="customer-forecast">15-20</strong>
                     </p>
                 </div>
-                <div class="progress-message">
-                    <strong>💡 Business Tip:</strong> More customers mean you'll need more supplies! Plan carefully.
-                </div>
                 <div class="center-buttons">
-                    <button class="button" onclick="game.showSupplyShop()">Go to Supply Shop 🛒</button>
+                    <button class="button" onclick="game.showRecipe()">See Today's Recipe 📋</button>
                 </div>
             </div>
 
-            <!-- Supply Shop Screen -->
-            <div id="supply-screen" class="screen">
-                <h2>🛒 Supply Shop</h2>
-                <p class="intro-text">Buy the supplies you need for today. Each item has a price per unit.</p>
+            <!-- Recipe Screen -->
+            <div id="recipe-screen" class="screen">
+                <h2>📋 Today's Recipe</h2>
                 
-                <div class="inventory-grid">
-                    <div class="inventory-item">
-                        <h3>🧋 Tapioca Pearls</h3>
-                        <div class="inventory-amount" id="inv-pearls">0 cups</div>
-                    </div>
-                    <div class="inventory-item">
-                        <h3>🥛 Milk</h3>
-                        <div class="inventory-amount" id="inv-milk">0 cups</div>
-                    </div>
-                    <div class="inventory-item">
-                        <h3>🍵 Tea</h3>
-                        <div class="inventory-amount" id="inv-tea">0 cups</div>
-                    </div>
-                    <div class="inventory-item">
-                        <h3>🍓 Syrup</h3>
-                        <div class="inventory-amount" id="inv-syrup">0 cups</div>
-                    </div>
+                <div class="recipe-card" id="current-recipe-card">
+                    <!-- Will be filled by JavaScript -->
                 </div>
 
-                <div class="buy-section" id="buy-section">
-                    <!-- Will be populated by JavaScript -->
+                <div class="progress-message">
+                    <strong>Expected customers today:</strong> <span id="recipe-customers">15</span><br>
+                    Think about how much you'll need!
                 </div>
 
                 <div class="center-buttons">
-                    <button class="button" onclick="game.finishShopping()">Done Shopping ✓</button>
+                    <button class="button" onclick="game.showSupplyShop()">Go Shopping 🛒</button>
+                </div>
+            </div>
+
+            <!-- Supply Shop -->
+            <div id="supply-screen" class="screen">
+                <h2>🛒 Supply Shop</h2>
+                
+                <div class="current-inventory-box">
+                    <h4>📦 Your Current Inventory (from previous days):</h4>
+                    <div id="current-inventory-display"></div>
+                </div>
+
+                <div class="inventory-reminder">
+                    <h4>📝 Recipe Reminder:</h4>
+                    <div id="recipe-reminder-text"></div>
+                    <div class="inventory-line">Expected customers: <strong id="shop-customers">15</strong></div>
+                </div>
+
+                <div class="shopping-cart" id="shopping-cart">
+                    <!-- Cart items will be added here by JavaScript -->
+                </div>
+
+                <div class="cart-total-box">
+                    <div style="font-size: 1.3em;">Ready to Checkout?</div>
+                    <div style="font-size: 1em; margin-top: 10px;">Money Available: $<span id="money-available">100</span></div>
+                    <div id="items-in-cart" style="font-size: 1.1em; margin-top: 10px; color: white;"></div>
+                </div>
+
+                <div class="center-buttons">
+                    <button class="button" onclick="game.checkout()" id="checkout-btn">Checkout & Answer Math Problem ✓</button>
+                    <button class="button" onclick="game.skipShopping()" style="background: linear-gradient(135deg, #95a5a6 0%, #7f8c8d 100%); margin-left: 10px;" id="skip-btn">Skip Shopping →</button>
                 </div>
             </div>
 
             <!-- Math Problem Screen -->
             <div id="math-screen" class="screen">
-                <h2>🧮 Math Challenge!</h2>
+                <h2>🧮 Calculate Your Total!</h2>
                 <div class="math-problem">
-                    <h3 id="math-title">Calculate Your Cost</h3>
+                    <h3 id="math-title">Shopping Cart Math</h3>
                     <div class="math-question" id="math-question"></div>
                     <div class="hint-box" id="math-hint"></div>
                     <div style="text-align: center; margin: 20px 0;">
@@ -453,57 +787,76 @@
                 </div>
             </div>
 
-            <!-- Recipe Screen -->
-            <div id="recipe-screen" class="screen">
-                <h2>👨‍🍳 Make Your Boba!</h2>
-                <p class="intro-text">Time to mix up some delicious drinks! Follow the recipe and answer the questions.</p>
+            <!-- Fraction Cup Filling Screen -->
+            <div id="fraction-screen" class="screen">
+                <h2>🧋 Make Your Boba Drinks!</h2>
+                <p class="intro-text">Practice with fractions and watch the cup fill!</p>
                 
-                <div class="recipe-card">
-                    <h3>🧋 Classic Milk Tea Recipe</h3>
-                    <div class="ingredient-list">
-                        <div class="ingredient">🍵 <strong>2/4</strong> cup of tea</div>
-                        <div class="ingredient">🥛 <strong>1/4</strong> cup of milk</div>
-                        <div class="ingredient">🧋 <strong>1/4</strong> cup of tapioca pearls</div>
+                <div id="fraction-instruction" class="progress-message">
+                    <strong>Practice:</strong> Click to add ingredients and see fractions!
+                </div>
+
+                <div class="fraction-cups-container">
+                    <div class="fraction-cup">
+                        <div class="cup-visual" id="fraction-cup-visual">
+                            <div class="cup-fill" id="cup-fill"></div>
+                            <div class="cup-markers" id="cup-markers">
+                                <!-- Will be dynamically generated -->
+                            </div>
+                        </div>
+                        <div class="cup-label">Measuring Cup</div>
+                        <div class="cup-amount" id="cup-amount">0</div>
+                        <button class="button add-ingredient-btn" onclick="game.addToFractionCup()" id="add-fraction-btn">
+                            Add Ingredient ➕
+                        </button>
                     </div>
-                    <p style="margin-top: 15px; font-size: 1.1em;">
-                        This recipe makes <strong>1 drink</strong>
-                    </p>
                 </div>
 
                 <div class="math-problem">
-                    <h3>🧮 Recipe Math Challenge!</h3>
-                    <div class="math-question" id="recipe-question"></div>
-                    <div class="hint-box" id="recipe-hint"></div>
+                    <h3>🧮 Fraction Question!</h3>
+                    <div class="math-question" id="fraction-question"></div>
+                    <div class="hint-box" id="fraction-hint"></div>
                     <div style="text-align: center; margin: 20px 0;">
-                        <input type="text" class="answer-input" id="recipe-answer" placeholder="?">
+                        <input type="text" class="answer-input" id="fraction-answer-input" placeholder="?" style="display: none;">
                         <div>
-                            <button class="button" onclick="game.checkRecipeAnswer()" style="margin-top: 10px;">Submit Answer ✓</button>
+                            <button class="button" onclick="game.checkFractionAnswer()" style="margin-top: 10px; display: none;" id="fraction-submit-btn">Submit Answer ✓</button>
                         </div>
+                        <div id="fraction-feedback"></div>
                     </div>
-                    <div id="recipe-feedback"></div>
                 </div>
             </div>
 
-            <!-- Selling Screen -->
-            <div id="selling-screen" class="screen">
+            <!-- Price Slider Screen -->
+            <div id="price-screen" class="screen">
                 <h2>💵 Set Your Price!</h2>
-                <p class="intro-text">You're selling Classic Milk Tea today. What price will you charge?</p>
+                <p class="intro-text">Use the slider to set your drink price.</p>
                 
-                <div class="progress-message">
-                    <strong>💡 Pricing Tips:</strong>
-                    <ul style="margin-top: 10px; margin-left: 20px;">
-                        <li>Most boba shops charge between $4.00 and $6.00</li>
-                        <li>Higher prices = more profit per drink, but fewer customers</li>
-                        <li>Lower prices = more customers, but less profit per drink</li>
-                    </ul>
+                <div class="price-slider-container">
+                    <h3 style="text-align: center; margin-bottom: 20px;">What price will you charge?</h3>
+                    <div class="price-display">$<span id="price-value">5</span></div>
+                    
+                    <input type="range" min="4" max="7" value="5" class="slider" id="price-slider">
+                    
+                    <div class="price-labels">
+                        <span>$4 (Low)</span>
+                        <span>$7 (High)</span>
+                    </div>
+                </div>
+
+                <div class="revenue-preview">
+                    <h3>📊 Expected Revenue</h3>
+                    <div class="revenue-calc">
+                        <span id="drinks-sold-preview">10</span> expected customers × $<span id="price-preview">5</span> =
+                    </div>
+                    <div class="revenue-amount">$<span id="revenue-preview">50</span></div>
                 </div>
 
                 <div class="math-problem">
-                    <h3>💰 Calculate Your Total Sales</h3>
+                    <h3>🧮 Calculate Your Expected Revenue!</h3>
                     <div class="math-question" id="price-question"></div>
                     <div class="hint-box" id="price-hint"></div>
                     <div style="text-align: center; margin: 20px 0;">
-                        <input type="number" step="0.01" class="answer-input" id="price-answer" placeholder="$?.??">
+                        <input type="number" class="answer-input" id="price-answer" placeholder="?">
                         <div>
                             <button class="button" onclick="game.checkPriceAnswer()" style="margin-top: 10px;">Submit Answer ✓</button>
                         </div>
@@ -519,35 +872,99 @@
                     <h3 style="text-align: center; margin-bottom: 20px;">Day <span id="report-day">1</span> Results</h3>
                     
                     <div class="report-item">
-                        <span>🧋 Drinks Sold:</span>
+                        <span>🧋 Drinks Made:</span>
                         <span id="report-drinks">0</span>
                     </div>
                     <div class="report-item">
-                        <span>💵 Revenue (Money In):</span>
-                        <span id="report-revenue">$0.00</span>
+                        <span>💵 Revenue:</span>
+                        <span id="report-revenue">$0</span>
                     </div>
                     <div class="report-item">
-                        <span>💸 Expenses (Money Out):</span>
-                        <span id="report-expenses">$0.00</span>
+                        <span>💸 Expenses:</span>
+                        <span id="report-expenses">$0</span>
                     </div>
                     <div class="report-item profit">
-                        <span>💰 Profit (Revenue - Expenses):</span>
-                        <span id="report-profit">$0.00</span>
+                        <span>💰 Profit:</span>
+                        <span id="report-profit">$0</span>
                     </div>
                     <div class="report-item">
-                        <span>🎯 Math Problems Correct:</span>
+                        <span>🎯 Correct Answers:</span>
                         <span id="report-correct">0/0</span>
                     </div>
                     <div class="report-item">
                         <span>⭐ Stars Earned Today:</span>
-                        <span id="report-stars-earned" class="stars">0 ⭐</span>
+                        <span id="report-stars-earned" style="color: #ffd700; font-size: 1.3em;">0 ⭐</span>
                     </div>
+                    <div class="report-item">
+                        <span>⭐ Total Stars:</span>
+                        <span id="report-total-stars" style="color: #ffd700; font-size: 1.3em;">0/30 ⭐</span>
+                    </div>
+                </div>
+
+                <div id="leftover-section" class="report-section" style="display: none;">
+                    <h4>📦 Leftover Supplies</h4>
+                    <div id="leftover-content"></div>
+                    <p style="margin-top: 10px; color: #856404; font-style: italic;">
+                        💡 You spent money on supplies you didn't use. Try to buy closer to what you need!
+                    </p>
+                </div>
+
+                <div id="unlock-section" style="display: none;">
+                    <!-- Unlock message will appear here -->
                 </div>
 
                 <div id="day-message" class="progress-message"></div>
 
                 <div class="center-buttons" id="report-buttons">
                     <button class="button" onclick="game.nextDay()">Continue to Day <span id="next-day-num">2</span> →</button>
+                </div>
+            </div>
+
+            <!-- Win Screen -->
+            <div id="win-screen" class="screen">
+                <div class="win-screen">
+                    <div class="win-trophy">🏆</div>
+                    <h2 style="font-size: 2.5em; color: #d63031; margin: 20px 0;">CONGRATULATIONS!</h2>
+                    <h3 style="font-size: 2em; color: #667eea; margin: 10px 0;">You're a Boba Master!</h3>
+                    
+                    <div class="day-report" style="margin-top: 30px;">
+                        <h3 style="text-align: center; margin-bottom: 20px;">Final Results</h3>
+                        
+                        <div class="report-item">
+                            <span>📅 Days Played:</span>
+                            <span id="win-days">0</span>
+                        </div>
+                        <div class="report-item">
+                            <span>💰 Final Money:</span>
+                            <span id="win-money">$0</span>
+                        </div>
+                        <div class="report-item">
+                            <span>⭐ Stars Earned:</span>
+                            <span id="win-stars" style="color: #ffd700; font-size: 1.5em;">30/30 ⭐</span>
+                        </div>
+                        <div class="report-item">
+                            <span>🎯 Overall Accuracy:</span>
+                            <span id="win-accuracy">100%</span>
+                        </div>
+                        <div class="report-item">
+                            <span>🧋 Recipes Mastered:</span>
+                            <span>3/3</span>
+                        </div>
+                    </div>
+
+                    <div class="unlock-message" style="margin-top: 30px;">
+                        <h3>🎓 You Mastered:</h3>
+                        <p style="font-size: 1.2em; margin: 10px 0;">✓ Fourths (1/4) and Halves (1/2)</p>
+                        <p style="font-size: 1.2em; margin: 10px 0;">✓ Thirds (1/3)</p>
+                        <p style="font-size: 1.2em; margin: 10px 0;">✓ Sixths (1/6) and Mixed Fractions</p>
+                        <p style="font-size: 1.3em; margin-top: 20px; color: #ffd700;">
+                            <strong>Amazing math skills! 🌟</strong>
+                        </p>
+                    </div>
+
+                    <div class="center-buttons" style="margin-top: 30px;">
+                        <button class="button" onclick="game.restart()">Play Again! 🔄</button>
+                    </div>
                 </div>
             </div>
 
@@ -563,11 +980,11 @@
                     </div>
                     <div class="report-item">
                         <span>💰 Final Money:</span>
-                        <span id="final-money">$0.00</span>
+                        <span id="final-money">$0</span>
                     </div>
                     <div class="report-item">
-                        <span>⭐ Total Stars:</span>
-                        <span id="final-stars" class="stars">0 ⭐</span>
+                        <span>⭐ Stars Earned:</span>
+                        <span id="final-stars" style="color: #ffd700;">0/30 ⭐</span>
                     </div>
                     <div class="report-item">
                         <span>🎯 Overall Accuracy:</span>
@@ -578,7 +995,7 @@
                 <div id="gameover-message" class="progress-message"></div>
 
                 <div class="center-buttons">
-                    <button class="button" onclick="game.restart()">Play Again! 🔄</button>
+                    <button class="button" onclick="game.restart()">Try Again! 🔄</button>
                 </div>
             </div>
         </div>
@@ -590,27 +1007,112 @@
             money: 100,
             day: 1,
             stars: 0,
+            // Inventory stored as twelfths (LCM of 2,3,4,6 = 12) to avoid floating-point errors.
+            // e.g. 1 cup = 12 units, 1/2 cup = 6 units, 1/3 cup = 4 units, 1/4 cup = 3 units, 1/6 cup = 2 units
+            INV_SCALE: 12,
             inventory: {
+                // Classic ingredients
                 pearls: 0,
                 milk: 0,
                 tea: 0,
-                syrup: 0
+                // Taro ingredients
+                taro: 0,
+                // Fruit Fusion ingredients
+                fruit: 0,
+                juice: 0
             },
-            supplies: {
-                pearls: { name: 'Tapioca Pearls', price: 3, unit: 'cup', emoji: '🧋' },
-                milk: { name: 'Milk', price: 4, unit: 'cup', emoji: '🥛' },
-                tea: { name: 'Tea', price: 2, unit: 'cup', emoji: '🍵' },
-                syrup: { name: 'Syrup', price: 5, unit: 'cup', emoji: '🍓' }
-            },
-            purchasedToday: {},
+            currentRecipeId: 0, // 0 = Classic, 1 = Taro, 2 = Fruit
+            
+            recipes: [
+                {
+                    id: 0,
+                    name: 'Classic Milk Tea',
+                    emoji: '🧋',
+                    unlockStars: 0,
+                    ingredients: [
+                        { name: 'Tapioca Pearls', key: 'pearls', amount: '1/4', num: 1, den: 4, price: 3, emoji: '🧋' },
+                        { name: 'Milk', key: 'milk', amount: '1/4', num: 1, den: 4, price: 4, emoji: '🥛' },
+                        { name: 'Tea', key: 'tea', amount: '1/2', num: 1, den: 2, price: 2, emoji: '🍵' }
+                    ],
+                    cupDenominator: 4,
+                    cupMarkers: ['4/4', '3/4', '2/4', '1/4']
+                },
+                {
+                    id: 1,
+                    name: 'Taro Special',
+                    emoji: '🟣',
+                    unlockStars: 10,
+                    ingredients: [
+                        { name: 'Taro Powder', key: 'taro', amount: '1/3', num: 1, den: 3, price: 5, emoji: '🟣' },
+                        { name: 'Milk', key: 'milk', amount: '1/3', num: 1, den: 3, price: 4, emoji: '🥛' },
+                        { name: 'Tapioca Pearls', key: 'pearls', amount: '1/3', num: 1, den: 3, price: 3, emoji: '🧋' }
+                    ],
+                    cupDenominator: 3,
+                    cupMarkers: ['3/3', '2/3', '1/3']
+                },
+                {
+                    id: 2,
+                    name: 'Fruit Fusion',
+                    emoji: '🍓',
+                    unlockStars: 20,
+                    ingredients: [
+                        { name: 'Fresh Fruit', key: 'fruit', amount: '1/6', num: 1, den: 6, price: 6, emoji: '🍓' },
+                        { name: 'Milk', key: 'milk', amount: '1/3', num: 1, den: 3, price: 4, emoji: '🥛' },
+                        { name: 'Fruit Juice', key: 'juice', amount: '1/2', num: 1, den: 2, price: 3, emoji: '🧃' }
+                    ],
+                    cupDenominator: 6,
+                    cupMarkers: ['6/6', '5/6', '4/6', '3/6', '2/6', '1/6']
+                }
+            ],
+
+            cart: {},
             currentMathProblem: null,
             todayExpenses: 0,
             todayRevenue: 0,
             correctAnswers: 0,
             totalProblems: 0,
             customers: 0,
-            drinksSold: 0,
+            drinksMade: 0,
             starsEarnedToday: 0,
+            fractionProgress: 0,
+            fractionTarget: 0,
+            currentPrice: 5,
+            ranOutOf: null,
+
+            // Get current recipe
+            getCurrentRecipe() {
+                return this.recipes[this.currentRecipeId];
+            },
+
+            // Convert ingredient fraction to scaled inventory units
+            ingToUnits(ing) {
+                return this.INV_SCALE * ing.num / ing.den;
+            },
+
+            // Convert cups (whole number) to inventory units
+            cupsToUnits(cups) {
+                return cups * this.INV_SCALE;
+            },
+
+            // Convert inventory units to cups (decimal) for display
+            unitsToCups(units) {
+                return units / this.INV_SCALE;
+            },
+
+            // Get decimal value of an ingredient fraction (for comparisons)
+            ingDecimal(ing) {
+                return ing.num / ing.den;
+            },
+
+            // Check if should unlock new recipe
+            checkUnlock() {
+                if (this.stars >= 20 && this.currentRecipeId < 2) {
+                    return { unlocked: true, recipeId: 2 };
+                } else if (this.stars >= 10 && this.currentRecipeId < 1) {
+                    return { unlocked: true, recipeId: 1 };
+                }
+                return { unlocked: false };
+            },
 
             // Start the day
             startDay() {
@@ -620,9 +1122,9 @@
                 // Generate weather
                 const weathers = [
                     { icon: '☀️', desc: 'Sunny and Hot!', detail: 'Perfect boba weather!', customers: [15, 20] },
-                    { icon: '⛅', desc: 'Partly Cloudy', detail: 'Nice day for a cool drink!', customers: [12, 18] },
-                    { icon: '🌧️', desc: 'Rainy Day', detail: 'Fewer people out today.', customers: [8, 12] },
-                    { icon: '🌤️', desc: 'Warm and Breezy', detail: 'Great day for business!', customers: [14, 19] }
+                    { icon: '⛅', desc: 'Partly Cloudy', detail: 'Nice day!', customers: [12, 18] },
+                    { icon: '🌧️', desc: 'Rainy Day', detail: 'Fewer customers.', customers: [8, 12] },
+                    { icon: '🌤️', desc: 'Warm!', detail: 'Great for business!', customers: [14, 19] }
                 ];
                 
                 const weather = weathers[Math.floor(Math.random() * weathers.length)];
@@ -638,178 +1140,244 @@
                 // Reset daily stats
                 this.todayExpenses = 0;
                 this.todayRevenue = 0;
-                this.purchasedToday = {};
+                this.cart = {};
                 this.starsEarnedToday = 0;
+                this.ranOutOf = null;
             },
 
-            // Show supply shop
+            showRecipe() {
+                this.showScreen('recipe-screen');
+                document.getElementById('recipe-customers').textContent = this.customers;
+                
+                const recipe = this.getCurrentRecipe();
+                const recipeCard = document.getElementById('current-recipe-card');
+                
+                let ingredientsHTML = '';
+                recipe.ingredients.forEach(ing => {
+                    ingredientsHTML += `<div class="recipe-ingredient">${ing.emoji} <strong>${ing.amount} cup</strong> ${ing.name}</div>`;
+                });
+                
+                recipeCard.innerHTML = `
+                    <h3>${recipe.emoji} ${recipe.name}</h3>
+                    <div class="recipe-ingredients">
+                        ${ingredientsHTML}
+                    </div>
+                    <div class="recipe-note">
+                        This makes <strong>1 drink</strong>
+                    </div>
+                `;
+            },
+
             showSupplyShop() {
                 this.showScreen('supply-screen');
-                this.updateInventoryDisplay();
+                document.getElementById('money-available').textContent = this.money;
+                document.getElementById('shop-customers').textContent = this.customers;
                 
-                const buySection = document.getElementById('buy-section');
-                buySection.innerHTML = '<h3>What do you want to buy?</h3>';
+                const recipe = this.getCurrentRecipe();
                 
-                for (let item in this.supplies) {
-                    const supply = this.supplies[item];
+                // Show current inventory
+                const currentInvDisplay = document.getElementById('current-inventory-display');
+                let hasInventory = false;
+                let invHTML = '';
+                
+                recipe.ingredients.forEach(ing => {
+                    const units = this.inventory[ing.key];
+                    if (units > 0) {
+                        hasInventory = true;
+                        const cups = this.unitsToCups(units);
+                        const displayAmount = this.formatMixedNumber(cups);
+                        invHTML += `<div class="inventory-item-line">${ing.emoji} ${displayAmount} cup${cups > 1 ? 's' : ''} of ${ing.name}</div>`;
+                    }
+                });
+                
+                if (hasInventory) {
+                    currentInvDisplay.innerHTML = invHTML;
+                } else {
+                    currentInvDisplay.innerHTML = '<div class="inventory-item-line">No supplies yet - time to shop!</div>';
+                }
+                
+                // Show recipe reminder
+                let reminderHTML = '<div class="inventory-line">Recipe per drink: ';
+                recipe.ingredients.forEach((ing, i) => {
+                    if (i > 0) reminderHTML += ', ';
+                    reminderHTML += `${ing.amount} cup ${ing.name.toLowerCase()}`;
+                });
+                reminderHTML += '</div>';
+                document.getElementById('recipe-reminder-text').innerHTML = reminderHTML;
+                
+                // Reset cart
+                this.cart = {};
+                
+                // Show/hide skip button
+                const skipBtn = document.getElementById('skip-btn');
+                let totalInvUnits = 0;
+                recipe.ingredients.forEach(ing => {
+                    totalInvUnits += this.inventory[ing.key];
+                });
+                
+                if (this.day === 1 && totalInvUnits === 0) {
+                    skipBtn.style.display = 'none';
+                } else {
+                    skipBtn.style.display = 'inline-block';
+                }
+                
+                // Build shopping cart
+                const cartContainer = document.getElementById('shopping-cart');
+                cartContainer.innerHTML = '<h3 style="margin-bottom: 15px;">🛒 Add Items to Cart</h3>';
+                
+                recipe.ingredients.forEach(ing => {
+                    this.cart[ing.key] = 0;
+                    
                     const div = document.createElement('div');
-                    div.className = 'buy-item';
+                    div.className = 'cart-item';
                     div.innerHTML = `
-                        <div>
-                            <strong>${supply.emoji} ${supply.name}</strong>
-                            <div style="color: #666; font-size: 0.9em;">$${supply.price.toFixed(2)} per ${supply.unit}</div>
+                        <div class="cart-item-header">
+                            <span class="cart-item-name">${ing.emoji} ${ing.name}</span>
+                            <span class="cart-item-price">$${ing.price} per cup</span>
                         </div>
-                        <div class="buy-controls">
-                            <input type="number" class="quantity-input" id="qty-${item}" 
-                                   min="0" max="50" value="0" onchange="game.updatePurchase('${item}')">
-                            <span style="margin-left: 10px;">= <strong id="cost-${item}">$0.00</strong></span>
-                            <button class="button" style="padding: 8px 15px; font-size: 0.9em;" 
-                                    onclick="game.buyItem('${item}')">Buy</button>
+                        <div class="quantity-selector">
+                            <button class="qty-button" onclick="game.decreaseQty('${ing.key}')">−</button>
+                            <div class="qty-display" id="qty-${ing.key}">0</div>
+                            <button class="qty-button" onclick="game.increaseQty('${ing.key}')">+</button>
+                        </div>
+                        <div style="color: #666; margin-top: 10px;">
+                            Quantity: <strong><span id="qty-display-${ing.key}">0</span></strong> cups
                         </div>
                     `;
-                    buySection.appendChild(div);
+                    cartContainer.appendChild(div);
+                });
+                
+                this.updateCartDisplay();
+            },
+
+            increaseQty(item) {
+                this.cart[item]++;
+                this.updateCartDisplay();
+            },
+
+            decreaseQty(item) {
+                if (this.cart[item] > 0) {
+                    this.cart[item]--;
+                    this.updateCartDisplay();
                 }
             },
 
-            updatePurchase(item) {
-                const qty = parseInt(document.getElementById(`qty-${item}`).value) || 0;
-                const cost = qty * this.supplies[item].price;
-                document.getElementById(`cost-${item}`).textContent = `$${cost.toFixed(2)}`;
+            updateCartDisplay() {
+                const recipe = this.getCurrentRecipe();
+                let total = 0;
+                let itemCount = 0;
+                
+                recipe.ingredients.forEach(ing => {
+                    const qty = this.cart[ing.key] || 0;
+                    const subtotal = qty * ing.price;
+                    total += subtotal;
+                    itemCount += qty;
+                    
+                    document.getElementById(`qty-${ing.key}`).textContent = qty;
+                    document.getElementById(`qty-display-${ing.key}`).textContent = qty;
+                });
+                
+                const itemsDisplay = document.getElementById('items-in-cart');
+                if (itemCount === 0) {
+                    itemsDisplay.textContent = 'Your cart is empty';
+                } else {
+                    itemsDisplay.textContent = `${itemCount} items in cart`;
+                }
+                
+                const checkoutBtn = document.getElementById('checkout-btn');
+                if (total === 0 || total > this.money) {
+                    checkoutBtn.disabled = true;
+                    if (total > this.money && total > 0) {
+                        checkoutBtn.textContent = "Not Enough Money! ❌";
+                    } else {
+                        checkoutBtn.textContent = "Add items to cart first";
+                    }
+                } else {
+                    checkoutBtn.disabled = false;
+                    checkoutBtn.textContent = "Checkout & Answer Math Problem ✓";
+                }
             },
 
-            buyItem(item) {
-                const qtyInput = document.getElementById(`qty-${item}`);
-                const qty = parseInt(qtyInput.value) || 0;
+            skipShopping() {
+                const recipe = this.getCurrentRecipe();
+                let totalInvUnits = 0;
+                recipe.ingredients.forEach(ing => {
+                    totalInvUnits += this.inventory[ing.key];
+                });
+
+                if (totalInvUnits === 0) {
+                    alert("⚠️ You don't have any supplies yet! Buy some ingredients first.");
+                    return;
+                }
+
+                // 5 cups = 5 * 12 = 60 units
+                if (totalInvUnits < 60) {
+                    if (!confirm("⚠️ Warning: You have very few supplies!")) {
+                        return;
+                    }
+                }
+
+                this.showPriceScreen();
+            },
+
+            checkout() {
+                const recipe = this.getCurrentRecipe();
+                let total = 0;
+                const items = [];
                 
-                if (qty <= 0) {
-                    alert('Please enter a quantity greater than 0!');
+                recipe.ingredients.forEach(ing => {
+                    const qty = this.cart[ing.key] || 0;
+                    if (qty > 0) {
+                        const cost = qty * ing.price;
+                        total += cost;
+                        items.push({ name: ing.name, qty: qty, price: ing.price });
+                    }
+                });
+                
+                if (total === 0) {
+                    alert("Your cart is empty!");
                     return;
                 }
                 
-                const supply = this.supplies[item];
+                if (total > this.money) {
+                    alert("Not enough money!");
+                    return;
+                }
                 
                 // Create math problem
+                let questionHTML = '<strong>Calculate the total cost:</strong><br><br>';
+                let hintText = '💡 Hint: ';
+                
+                items.forEach((item, index) => {
+                    questionHTML += `${item.qty} cups of ${item.name} × $${item.price} = ?<br>`;
+                    if (index === 0) {
+                        hintText += `(${item.qty} × ${item.price})`;
+                    } else {
+                        hintText += ` + (${item.qty} × ${item.price})`;
+                    }
+                });
+                
+                questionHTML += '<br><strong>What is the total?</strong>';
+                
                 this.currentMathProblem = {
-                    type: 'multiplication',
-                    item: item,
-                    quantity: qty,
-                    price: supply.price,
-                    answer: qty * supply.price
+                    type: 'checkout',
+                    answer: total,
+                    items: items
                 };
                 
                 this.showScreen('math-screen');
-                document.getElementById('math-title').textContent = `Calculate Your Cost 🧮`;
-                document.getElementById('math-question').innerHTML = `
-                    You want to buy <strong>${qty}</strong> ${supply.unit}${qty > 1 ? 's' : ''} of <strong>${supply.name}</strong>.<br>
-                    Each ${supply.unit} costs <strong>$${supply.price.toFixed(2)}</strong>.<br><br>
-                    <strong>How much will you spend in total?</strong>
-                `;
-                document.getElementById('math-hint').textContent = 
-                    `💡 Hint: Multiply ${qty} × $${supply.price.toFixed(2)}`;
+                document.getElementById('math-question').innerHTML = questionHTML;
+                document.getElementById('math-hint').textContent = hintText + ' = ?';
                 document.getElementById('math-answer').value = '';
                 document.getElementById('math-feedback').innerHTML = '';
             },
 
             checkMathAnswer() {
-                const userAnswer = parseFloat(document.getElementById('math-answer').value);
+                const userAnswer = parseInt(document.getElementById('math-answer').value);
                 const problem = this.currentMathProblem;
                 this.totalProblems++;
                 
                 const feedback = document.getElementById('math-feedback');
-                
-                if (Math.abs(userAnswer - problem.answer) < 0.01) {
-                    // Correct!
-                    this.correctAnswers++;
-                    this.stars++;
-                    this.starsEarnedToday++;
-                    
-                    feedback.className = 'feedback correct';
-                    feedback.innerHTML = `
-                        ✓ Correct! ${problem.quantity} × $${problem.price.toFixed(2)} = $${problem.answer.toFixed(2)}<br>
-                        You earned a star! ⭐
-                    `;
-                    
-                    // Execute purchase
-                    const cost = problem.answer;
-                    if (this.money >= cost) {
-                        this.money -= cost;
-                        this.inventory[problem.item] += problem.quantity;
-                        this.todayExpenses += cost;
-                        
-                        setTimeout(() => {
-                            this.showSupplyShop();
-                        }, 2000);
-                    } else {
-                        alert("You don't have enough money!");
-                        this.showSupplyShop();
-                    }
-                } else {
-                    feedback.className = 'feedback incorrect';
-                    feedback.innerHTML = `
-                        ✗ Not quite right. Try again!<br>
-                        Remember: ${problem.quantity} × $${problem.price.toFixed(2)}
-                    `;
-                }
-                
-                this.updateStats();
-            },
-
-            finishShopping() {
-                // Check if they have enough supplies
-                if (this.inventory.pearls < 10 || this.inventory.milk < 10 || this.inventory.tea < 10) {
-                    if (!confirm("You have very few supplies. Are you sure you're done shopping?")) {
-                        return;
-                    }
-                }
-                
-                this.showRecipeScreen();
-            },
-
-            showRecipeScreen() {
-                this.showScreen('recipe-screen');
-                
-                // Random recipe question
-                const questions = [
-                    {
-                        question: `The recipe uses <strong>2/4 cup</strong> of tea.<br><br>Is 2/4 the same as 1/2?<br>(Type "yes" or "no")`,
-                        answer: 'yes',
-                        hint: '💡 Hint: Think about equivalent fractions. 2÷2 = 1 and 4÷2 = 2',
-                        explanation: '2/4 = 1/2 because if you divide both the top and bottom by 2, you get 1/2!'
-                    },
-                    {
-                        question: `You need to make <strong>3 drinks</strong>.<br>Each drink needs <strong>1/4 cup</strong> of milk.<br><br>How many fourths of milk do you need total?<br>(Just type the number, like 3)`,
-                        answer: '3',
-                        hint: '💡 Hint: 1/4 + 1/4 + 1/4 = ?/4',
-                        explanation: '1/4 + 1/4 + 1/4 = 3/4 cups of milk!'
-                    },
-                    {
-                        question: `Each drink uses 1/4 cup of tapioca pearls.<br>You make <strong>4 drinks</strong>.<br><br>How many cups of pearls in total?<br>(Type a whole number)`,
-                        answer: '1',
-                        hint: '💡 Hint: 1/4 + 1/4 + 1/4 + 1/4 = 4/4 = ?',
-                        explanation: '4/4 = 1 whole cup! Four quarters make one whole.'
-                    }
-                ];
-                
-                const q = questions[Math.floor(Math.random() * questions.length)];
-                this.currentMathProblem = {
-                    type: 'recipe',
-                    question: q.question,
-                    answer: q.answer,
-                    explanation: q.explanation
-                };
-                
-                document.getElementById('recipe-question').innerHTML = q.question;
-                document.getElementById('recipe-hint').textContent = q.hint;
-                document.getElementById('recipe-answer').value = '';
-                document.getElementById('recipe-feedback').innerHTML = '';
-            },
-
-            checkRecipeAnswer() {
-                const userAnswer = document.getElementById('recipe-answer').value.toLowerCase().trim();
-                const problem = this.currentMathProblem;
-                this.totalProblems++;
-                
-                const feedback = document.getElementById('recipe-feedback');
                 
                 if (userAnswer === problem.answer) {
                     this.correctAnswers++;
@@ -817,90 +1385,338 @@
                     this.starsEarnedToday++;
                     
                     feedback.className = 'feedback correct';
-                    feedback.innerHTML = `
-                        ✓ Excellent! ${problem.explanation}<br>
-                        You earned a star! ⭐
-                    `;
+                    feedback.innerHTML = `✓ Perfect! Total is $${problem.answer}!<br>⭐ Star earned!`;
+                    
+                    this.money -= problem.answer;
+                    this.todayExpenses += problem.answer;
+                    
+                    for (let item in this.cart) {
+                        this.inventory[item] += this.cupsToUnits(this.cart[item]);
+                    }
                     
                     setTimeout(() => {
-                        this.showSellingScreen();
-                    }, 2500);
+                        this.showPriceScreen();
+                    }, 2000);
                 } else {
                     feedback.className = 'feedback incorrect';
-                    feedback.innerHTML = `✗ Not quite. Think about it carefully and try again!`;
+                    feedback.innerHTML = `✗ Try again!`;
+                }
+
+                this.updateStats();
+            },
+
+            showFractionScreen() {
+                this.showScreen('fraction-screen');
+
+                // Re-enable inputs that were disabled after previous correct answer
+                document.getElementById('fraction-answer-input').disabled = false;
+                document.getElementById('fraction-submit-btn').disabled = false;
+                document.getElementById('add-fraction-btn').disabled = false;
+
+                const recipe = this.getCurrentRecipe();
+                
+                // Calculate max drinks using integer units (no floating-point)
+                let maxDrinks = this.customers;
+                let limitingIngredient = null;
+                recipe.ingredients.forEach(ing => {
+                    const unitsPerDrink = this.ingToUnits(ing);
+                    const possible = Math.floor(this.inventory[ing.key] / unitsPerDrink);
+                    if (possible < maxDrinks) {
+                        maxDrinks = possible;
+                        limitingIngredient = ing.name.toLowerCase();
+                    }
+                });
+
+                if (maxDrinks <= 0) {
+                    alert("No supplies! Going back to shopping.");
+                    this.showSupplyShop();
+                    return;
+                }
+
+                // Check if ran out
+                this.drinksMade = maxDrinks;
+                if (maxDrinks < this.customers) {
+                    this.ranOutOf = limitingIngredient;
+                } else {
+                    this.ranOutOf = null;
+                }
+                
+                // Generate fraction question based on current recipe
+                this.generateFractionQuestion(recipe);
+                
+                // Set up visual cup
+                this.fractionProgress = 0;
+                this.setupCupMarkers(recipe.cupDenominator, recipe.cupMarkers);
+                this.updateFractionCup();
+            },
+
+            setupCupMarkers(denominator, markers) {
+                const cupMarkersDiv = document.getElementById('cup-markers');
+                cupMarkersDiv.innerHTML = '';
+                
+                markers.forEach((label, index) => {
+                    const marker = document.createElement('div');
+                    marker.className = 'cup-marker';
+                    marker.style.top = `${(index / markers.length) * 100}%`;
+                    marker.style.left = '-30px';
+                    marker.textContent = label;
+                    cupMarkersDiv.appendChild(marker);
+                });
+            },
+
+            generateFractionQuestion(recipe) {
+                const questionType = Math.floor(Math.random() * 3);
+                let question, answer, hint, explanation;
+                
+                // Always reset alternate answer at the start
+                this.currentMathProblemAlt = null;
+
+                if (questionType === 0) {
+                    // Adding fractions
+                    const numDrinks = Math.floor(Math.random() * 3) + 2;
+                    const ing = recipe.ingredients[Math.floor(Math.random() * recipe.ingredients.length)];
+                    const numerator = numDrinks * parseInt(ing.amount.split('/')[0]);
+                    const denom = recipe.cupDenominator;
+                    question = `Making <strong>${numDrinks} drinks</strong>. Each needs <strong>${ing.amount} cup</strong> of ${ing.name.toLowerCase()}.<br><br>How much ${ing.name.toLowerCase()} do you need in all?<br>(Write your answer as a fraction, like 3/4)`;
+                    // Accept both "3/4" and "3" as valid
+                    answer = `${numerator}/${denom}`;
+                    hint = `💡 Hint: ${ing.amount} + ${ing.amount}... (${numDrinks} times) = ?/${denom}`;
+                    explanation = `${numerator}/${denom} cups of ${ing.name.toLowerCase()}!`;
+                    this.fractionTarget = 3;
+                    // Store alternate answer for checking
+                    this.currentMathProblemAlt = numerator.toString();
+                } else if (questionType === 1 && recipe.id === 0) {
+                    // Equivalent fractions (Classic only)
+                    const pairs = [
+                        { frac1: '2/4', frac2: '1/2' },
+                        { frac1: '4/8', frac2: '1/2' }
+                    ];
+                    const pair = pairs[Math.floor(Math.random() * pairs.length)];
+                    question = `Recipe calls for <strong>${pair.frac1} cup</strong> tea.<br><br>Is ${pair.frac1} = ${pair.frac2}?<br>(yes or no)`;
+                    answer = 'yes';
+                    hint = `💡 Hint: Simplify ${pair.frac1}`;
+                    explanation = `Yes! ${pair.frac1} = ${pair.frac2}`;
+                    this.fractionTarget = 3;
+                } else {
+                    // Comparing fractions - find two ingredients with DIFFERENT amounts
+                    let ing1, ing2;
+                    
+                    // Try to find two different fraction amounts
+                    for (let i = 0; i < recipe.ingredients.length; i++) {
+                        for (let j = i + 1; j < recipe.ingredients.length; j++) {
+                            if (this.ingDecimal(recipe.ingredients[i]) !== this.ingDecimal(recipe.ingredients[j])) {
+                                ing1 = recipe.ingredients[i];
+                                ing2 = recipe.ingredients[j];
+                                break;
+                            }
+                        }
+                        if (ing1 && ing2) break;
+                    }
+
+                    // If all fractions are equal (like Taro Special), default to adding question
+                    if (!ing1 || !ing2 || this.ingDecimal(ing1) === this.ingDecimal(ing2)) {
+                        // Fall back to adding fractions question
+                        const numDrinks = Math.floor(Math.random() * 3) + 2;
+                        const ing = recipe.ingredients[Math.floor(Math.random() * recipe.ingredients.length)];
+                        question = `Making <strong>${numDrinks} drinks</strong>. Each needs <strong>${ing.amount} cup</strong> of ${ing.name.toLowerCase()}.<br><br>How many ${recipe.cupDenominator}ths total?<br>(Just the number)`;
+                        answer = (numDrinks * parseInt(ing.amount.split('/')[0])).toString();
+                        hint = `💡 Hint: ${ing.amount} + ${ing.amount} + ${ing.amount}... (${numDrinks} times)`;
+                        explanation = `${answer}/${recipe.cupDenominator} cups!`;
+                        this.fractionTarget = 3;
+                    } else {
+                        // Valid comparison question
+                        question = `Recipe uses:<br>• <strong>${ing1.amount} cup</strong> ${ing1.name.toLowerCase()}<br>• <strong>${ing2.amount} cup</strong> ${ing2.name.toLowerCase()}<br><br>Which is more?<br>(Type the name)`;
+                        
+                        const bigger = this.ingDecimal(ing1) > this.ingDecimal(ing2) ? ing1.name.toLowerCase() : ing2.name.toLowerCase();
+                        answer = bigger;
+                        hint = `💡 Hint: Compare the fractions`;
+                        explanation = `${bigger.charAt(0).toUpperCase() + bigger.slice(1)} is more!`;
+                        this.fractionTarget = 3;
+                    }
+                }
+                
+                this.currentMathProblem = {
+                    type: 'fraction',
+                    answer: answer,
+                    explanation: explanation
+                };
+                
+                document.getElementById('fraction-question').innerHTML = question;
+                document.getElementById('fraction-hint').textContent = hint;
+                document.getElementById('fraction-answer-input').value = '';
+                document.getElementById('fraction-answer-input').style.display = 'inline-block';
+                document.getElementById('fraction-submit-btn').style.display = 'inline-block';
+                document.getElementById('fraction-feedback').innerHTML = '';
+            },
+
+            addToFractionCup() {
+                const recipe = this.getCurrentRecipe();
+                if (this.fractionProgress < recipe.cupDenominator) {
+                    this.fractionProgress++;
+                    this.updateFractionCup();
+                }
+            },
+
+            updateFractionCup() {
+                const recipe = this.getCurrentRecipe();
+                const fillPercent = (this.fractionProgress / recipe.cupDenominator) * 100;
+                document.getElementById('cup-fill').style.height = fillPercent + '%';
+                document.getElementById('cup-amount').textContent = `${this.fractionProgress}/${recipe.cupDenominator}`;
+                
+                const btn = document.getElementById('add-fraction-btn');
+                btn.textContent = `Add 1/${recipe.cupDenominator} Cup ➕ (${this.fractionProgress}/${recipe.cupDenominator})`;
+            },
+
+            // Normalize answer string: lowercase, collapse whitespace, remove spaces around "/"
+            normalizeAnswer(str) {
+                return str.toLowerCase().trim().replace(/\s+/g, ' ').replace(/\s*\/\s*/g, '/');
+            },
+
+            checkFractionAnswer() {
+                const rawAnswer = document.getElementById('fraction-answer-input').value;
+                const userAnswer = this.normalizeAnswer(rawAnswer);
+                const problem = this.currentMathProblem;
+                this.totalProblems++;
+
+                const feedback = document.getElementById('fraction-feedback');
+
+                // Check main answer OR alternate answer (e.g. "3/4" or "3")
+                // For ingredient name answers, also accept partial matches (e.g. "milk" matches "milk", "pearls" matches "tapioca pearls")
+                let isCorrect = userAnswer === this.normalizeAnswer(problem.answer) ||
+                                (this.currentMathProblemAlt && userAnswer === this.normalizeAnswer(this.currentMathProblemAlt));
+
+                // Partial ingredient name matching for comparison questions
+                if (!isCorrect && problem.type === 'fraction' && userAnswer.length >= 3) {
+                    const expected = this.normalizeAnswer(problem.answer);
+                    if (expected.includes(userAnswer) || userAnswer.includes(expected)) {
+                        isCorrect = true;
+                    }
+                }
+                
+                if (isCorrect) {
+                    this.correctAnswers++;
+                    this.stars++;
+                    this.starsEarnedToday++;
+                    
+                    feedback.className = 'feedback correct';
+                    feedback.innerHTML = `✓ ${problem.explanation}<br>⭐ Star earned!`;
+                    
+                    document.getElementById('fraction-answer-input').disabled = true;
+                    document.getElementById('fraction-submit-btn').disabled = true;
+                    document.getElementById('add-fraction-btn').disabled = true;
+                    
+                    // Calculate revenue and consume inventory now
+                    this.todayRevenue = this.drinksMade * this.currentPrice;
+                    this.money += this.todayRevenue;
+                    const recipe = this.getCurrentRecipe();
+                    recipe.ingredients.forEach(ing => {
+                        const used = this.drinksMade * this.ingToUnits(ing);
+                        this.inventory[ing.key] = Math.max(0, this.inventory[ing.key] - used);
+                    });
+
+                    if (this.ranOutOf) {
+                        setTimeout(() => {
+                            this.showRanOutWarning();
+                        }, 2000);
+                    } else {
+                        setTimeout(() => {
+                            this.showDayReport();
+                        }, 2500);
+                    }
+                } else {
+                    feedback.className = 'feedback incorrect';
+                    feedback.innerHTML = `✗ Try again!`;
                 }
                 
                 this.updateStats();
             },
 
-            showSellingScreen() {
-                this.showScreen('selling-screen');
-                
-                // Determine number of drinks we can make based on inventory
-                const maxDrinks = Math.min(
-                    Math.floor(this.inventory.pearls / 0.25),
-                    Math.floor(this.inventory.milk / 0.25),
-                    Math.floor(this.inventory.tea / 0.5)
-                );
-                
-                this.drinksSold = Math.min(this.customers, maxDrinks);
-                
-                // Random pricing question
-                const price = (Math.random() * 2 + 4).toFixed(2); // $4.00 - $6.00
-                
-                this.currentMathProblem = {
-                    type: 'pricing',
-                    price: parseFloat(price),
-                    quantity: this.drinksSold,
-                    answer: parseFloat(price) * this.drinksSold
-                };
-                
-                document.getElementById('price-question').innerHTML = `
-                    You're selling each Classic Milk Tea for <strong>$${price}</strong>.<br>
-                    You sold <strong>${this.drinksSold}</strong> drinks today.<br><br>
-                    <strong>What is your total revenue (money earned)?</strong>
+            showRanOutWarning() {
+                const warningHTML = `
+                    <div class="warning-box">
+                        <h3>⚠️ Ran out of ${this.ranOutOf}!</h3>
+                        <p style="font-size: 1.2em; margin: 15px 0;">
+                            Only made <strong>${this.drinksMade}</strong> instead of <strong>${this.customers}</strong> drinks.
+                        </p>
+                        <p style="margin-top: 15px;">💡 Plan better next time!</p>
+                    </div>
                 `;
-                document.getElementById('price-hint').textContent = 
-                    `💡 Hint: Multiply $${price} × ${this.drinksSold}`;
+                
+                document.getElementById('fraction-feedback').innerHTML += warningHTML;
+                
+                setTimeout(() => {
+                    this.showDayReport();
+                }, 3000);
+            },
+
+            showPriceScreen() {
+                this.showScreen('price-screen');
+
+                const slider = document.getElementById('price-slider');
+                this.currentPrice = 5;
+                slider.value = 5;
+
+                this.updatePriceDisplay();
+
+                slider.oninput = () => {
+                    this.currentPrice = parseInt(slider.value);
+                    this.updatePriceDisplay();
+                    // Clear typed answer when price changes so stale answers can't be submitted
+                    document.getElementById('price-answer').value = '';
+                    document.getElementById('price-feedback').innerHTML = '';
+                };
+
+                document.getElementById('price-question').innerHTML = `
+                    You expect <strong>${this.customers}</strong> customers.<br>
+                    Price: $<strong id="final-price">${this.currentPrice}</strong> per drink.<br><br>
+                    <strong>What is the expected revenue?</strong>
+                `;
+                document.getElementById('price-hint').textContent =
+                    `💡 Hint: ${this.customers} × $${this.currentPrice} = ?`;
                 document.getElementById('price-answer').value = '';
                 document.getElementById('price-feedback').innerHTML = '';
             },
 
+            updatePriceDisplay() {
+                document.getElementById('price-value').textContent = this.currentPrice;
+                document.getElementById('price-preview').textContent = this.currentPrice;
+                document.getElementById('drinks-sold-preview').textContent = this.customers;
+
+                const revenue = this.customers * this.currentPrice;
+                document.getElementById('revenue-preview').textContent = revenue;
+
+                const finalPriceSpan = document.getElementById('final-price');
+                if (finalPriceSpan) {
+                    finalPriceSpan.textContent = this.currentPrice;
+                }
+
+                document.getElementById('price-hint').textContent =
+                    `💡 Hint: ${this.customers} × $${this.currentPrice} = ?`;
+            },
+
             checkPriceAnswer() {
-                const userAnswer = parseFloat(document.getElementById('price-answer').value);
-                const problem = this.currentMathProblem;
+                const userAnswer = parseInt(document.getElementById('price-answer').value);
+                const correctAnswer = this.customers * this.currentPrice;
                 this.totalProblems++;
-                
+
                 const feedback = document.getElementById('price-feedback');
-                
-                if (Math.abs(userAnswer - problem.answer) < 0.01) {
+
+                if (userAnswer === correctAnswer) {
                     this.correctAnswers++;
                     this.stars++;
                     this.starsEarnedToday++;
-                    this.todayRevenue = problem.answer;
-                    
+
                     feedback.className = 'feedback correct';
-                    feedback.innerHTML = `
-                        ✓ Perfect! $${problem.price.toFixed(2)} × ${problem.quantity} = $${problem.answer.toFixed(2)}<br>
-                        You earned a star! ⭐
-                    `;
-                    
-                    // Update money
-                    this.money += this.todayRevenue;
-                    
-                    // Use up inventory
-                    this.inventory.pearls -= this.drinksSold * 0.25;
-                    this.inventory.milk -= this.drinksSold * 0.25;
-                    this.inventory.tea -= this.drinksSold * 0.5;
-                    
+                    feedback.innerHTML = `✓ Correct! ${this.customers} × $${this.currentPrice} = $${correctAnswer}<br>⭐ Star earned! Now let's make the drinks!`;
+
                     setTimeout(() => {
-                        this.showDayReport();
+                        this.showFractionScreen();
                     }, 2000);
                 } else {
                     feedback.className = 'feedback incorrect';
-                    feedback.innerHTML = `✗ Not quite right. Try again!`;
+                    feedback.innerHTML = `✗ Try again!`;
                 }
-                
+
                 this.updateStats();
             },
 
@@ -910,38 +1726,115 @@
                 const profit = this.todayRevenue - this.todayExpenses;
                 
                 document.getElementById('report-day').textContent = this.day;
-                document.getElementById('report-drinks').textContent = this.drinksSold;
-                document.getElementById('report-revenue').textContent = `$${this.todayRevenue.toFixed(2)}`;
-                document.getElementById('report-expenses').textContent = `$${this.todayExpenses.toFixed(2)}`;
-                document.getElementById('report-profit').textContent = `$${profit.toFixed(2)}`;
+                document.getElementById('report-drinks').textContent = this.drinksMade;
+                document.getElementById('report-revenue').textContent = `$${this.todayRevenue}`;
+                document.getElementById('report-expenses').textContent = `$${this.todayExpenses}`;
+                document.getElementById('report-profit').textContent = `$${profit}`;
                 document.getElementById('report-correct').textContent = 
                     `${this.correctAnswers}/${this.totalProblems}`;
                 document.getElementById('report-stars-earned').textContent = `${this.starsEarnedToday} ⭐`;
+                document.getElementById('report-total-stars').textContent = `${this.stars}/30 ⭐`;
                 document.getElementById('next-day-num').textContent = this.day + 1;
                 
-                const message = document.getElementById('day-message');
-                if (profit > 50) {
-                    message.innerHTML = `<strong>🎉 Amazing job!</strong> You made great profit today! Keep it up!`;
-                } else if (profit > 0) {
-                    message.innerHTML = `<strong>👍 Good work!</strong> You made a profit. Try to buy smarter tomorrow!`;
+                // Show leftovers
+                const recipe = this.getCurrentRecipe();
+                const leftoverSection = document.getElementById('leftover-section');
+                const leftoverContent = document.getElementById('leftover-content');
+                let hasLeftovers = false;
+                let leftHTML = '';
+                
+                recipe.ingredients.forEach(ing => {
+                    const units = this.inventory[ing.key];
+                    if (units > 0) {
+                        hasLeftovers = true;
+                        const cups = this.unitsToCups(units);
+                        const displayAmount = this.formatMixedNumber(cups);
+                        leftHTML += `<div class="leftover-item">${ing.emoji} ${displayAmount} cup${cups > 1 ? 's' : ''} of ${ing.name.toLowerCase()}</div>`;
+                    }
+                });
+                
+                if (hasLeftovers) {
+                    leftoverSection.style.display = 'block';
+                    leftoverContent.innerHTML = leftHTML;
                 } else {
-                    message.innerHTML = `<strong>😬 Uh oh!</strong> You lost money today. Be more careful with expenses tomorrow!`;
+                    leftoverSection.style.display = 'none';
                 }
                 
-                // Check for game over
-                if (this.money < 20) {
-                    document.getElementById('report-buttons').innerHTML = `
-                        <button class="button" onclick="game.showGameOver()">See Final Results</button>
+                // Check for unlock
+                const unlockCheck = this.checkUnlock();
+                const unlockSection = document.getElementById('unlock-section');
+                
+                if (unlockCheck.unlocked) {
+                    this.currentRecipeId = unlockCheck.recipeId;
+                    const newRecipe = this.recipes[unlockCheck.recipeId];
+                    
+                    unlockSection.style.display = 'block';
+                    unlockSection.innerHTML = `
+                        <div class="unlock-message">
+                            <h3>🎉 NEW RECIPE UNLOCKED!</h3>
+                            <p style="font-size: 1.5em; margin: 15px 0;">${newRecipe.emoji} ${newRecipe.name}</p>
+                            <p style="font-size: 1.1em;">You can now practice ${newRecipe.cupDenominator === 3 ? 'thirds (1/3)' : 'sixths (1/6) and mixed fractions'}!</p>
+                        </div>
                     `;
-                    message.innerHTML = `<strong>⚠️ Warning!</strong> You're running low on money! This might be your last day...`;
+                } else {
+                    unlockSection.style.display = 'none';
                 }
+                
+                // Day message
+                const message = document.getElementById('day-message');
+                if (this.ranOutOf) {
+                    message.innerHTML = `<strong>😬 Ran out of ${this.ranOutOf}!</strong> Lost ${this.customers - this.drinksMade} sales.`;
+                } else if (profit > 40) {
+                    message.innerHTML = `<strong>🎉 Amazing!</strong> $${profit} profit!`;
+                } else if (profit > 0) {
+                    message.innerHTML = `<strong>👍 Good!</strong> $${profit} profit!`;
+                } else {
+                    message.innerHTML = `<strong>😬 Lost $${Math.abs(profit)}.</strong> Try better!`;
+                }
+                
+                // Check for win
+                if (this.stars >= 30) {
+                    document.getElementById('report-buttons').innerHTML = `
+                        <button class="button" onclick="game.showWinScreen()">See Victory! 🏆</button>
+                    `;
+                    message.innerHTML = `<strong>🏆 YOU DID IT!</strong> You earned 30 stars!`;
+                }
+                
+                // Check for game over: can't afford even 1 cup of the cheapest ingredient and no inventory left
+                const cheapest = Math.min(...recipe.ingredients.map(ing => ing.price));
+                let totalInvUnits = 0;
+                recipe.ingredients.forEach(ing => { totalInvUnits += this.inventory[ing.key]; });
+                if (this.money < cheapest && this.stars < 30 && totalInvUnits === 0) {
+                    document.getElementById('report-buttons').innerHTML = `
+                        <button class="button" onclick="game.showGameOver()">Game Over</button>
+                    `;
+                    message.innerHTML = `<strong>⚠️ Out of money!</strong>`;
+                }
+            },
+
+            showWinScreen() {
+                this.showScreen('win-screen');
+                
+                document.getElementById('win-days').textContent = this.day;
+                document.getElementById('win-money').textContent = `$${this.money}`;
+                document.getElementById('win-stars').textContent = `30/30 ⭐`;
+                const accuracy = this.totalProblems > 0 
+                    ? Math.round((this.correctAnswers / this.totalProblems) * 100)
+                    : 100;
+                document.getElementById('win-accuracy').textContent = `${accuracy}%`;
             },
 
             nextDay() {
                 this.day++;
                 this.updateStats();
-                
-                if (this.money < 20) {
+
+                // Check game over: can't afford cheapest ingredient and no inventory
+                const recipe = this.getCurrentRecipe();
+                const cheapest = Math.min(...recipe.ingredients.map(ing => ing.price));
+                let totalInvUnits = 0;
+                recipe.ingredients.forEach(ing => { totalInvUnits += this.inventory[ing.key]; });
+
+                if (this.money < cheapest && this.stars < 30 && totalInvUnits === 0) {
                     this.showGameOver();
                 } else {
                     this.startDay();
@@ -952,18 +1845,20 @@
                 this.showScreen('gameover-screen');
                 
                 document.getElementById('final-days').textContent = this.day;
-                document.getElementById('final-money').textContent = `$${this.money.toFixed(2)}`;
-                document.getElementById('final-stars').textContent = `${this.stars} ⭐`;
-                document.getElementById('final-accuracy').textContent = 
-                    `${Math.round((this.correctAnswers / this.totalProblems) * 100)}%`;
+                document.getElementById('final-money').textContent = `$${this.money}`;
+                document.getElementById('final-stars').textContent = `${this.stars}/30 ⭐`;
+                const accuracy = this.totalProblems > 0 
+                    ? Math.round((this.correctAnswers / this.totalProblems) * 100)
+                    : 100;
+                document.getElementById('final-accuracy').textContent = `${accuracy}%`;
                 
                 const message = document.getElementById('gameover-message');
                 if (this.stars >= 20) {
-                    message.innerHTML = `<strong>🏆 Incredible!</strong> You're a math and business genius! You survived ${this.day} days!`;
+                    message.innerHTML = `<strong>🌟 So close!</strong> You almost made it!`;
                 } else if (this.stars >= 10) {
-                    message.innerHTML = `<strong>🌟 Great job!</strong> You did really well! You survived ${this.day} days!`;
+                    message.innerHTML = `<strong>💪 Good effort!</strong> Try again!`;
                 } else {
-                    message.innerHTML = `<strong>💪 Nice try!</strong> Keep practicing your math skills and try again!`;
+                    message.innerHTML = `<strong>Keep practicing!</strong> You'll get better!`;
                 }
             },
 
@@ -971,7 +1866,8 @@
                 this.money = 100;
                 this.day = 1;
                 this.stars = 0;
-                this.inventory = { pearls: 0, milk: 0, tea: 0, syrup: 0 };
+                this.currentRecipeId = 0;
+                this.inventory = { pearls: 0, milk: 0, tea: 0, taro: 0, fruit: 0, juice: 0 };
                 this.correctAnswers = 0;
                 this.totalProblems = 0;
                 this.updateStats();
@@ -984,36 +1880,77 @@
             },
 
             updateStats() {
-                document.getElementById('money').textContent = `$${this.money.toFixed(2)}`;
+                document.getElementById('money').textContent = `$${this.money}`;
                 document.getElementById('day').textContent = this.day;
-                document.getElementById('stars').textContent = this.stars;
+                document.getElementById('stars').textContent = `${this.stars}/30`;
+                
+                const starProgress = (this.stars / 30) * 100;
+                document.getElementById('stars-progress').style.width = `${starProgress}%`;
+                
                 const accuracy = this.totalProblems > 0 
                     ? Math.round((this.correctAnswers / this.totalProblems) * 100)
                     : 100;
                 document.getElementById('accuracy').textContent = `${accuracy}%`;
+                
+                // Update unlock banner
+                const unlockBanner = document.getElementById('unlock-banner');
+                const nextUnlockSpan = document.getElementById('next-unlock-stars');
+                
+                if (this.stars < 10) {
+                    unlockBanner.style.display = 'block';
+                    nextUnlockSpan.textContent = '10';
+                } else if (this.stars < 20) {
+                    unlockBanner.style.display = 'block';
+                    nextUnlockSpan.textContent = '20';
+                } else if (this.stars < 30) {
+                    unlockBanner.style.display = 'block';
+                    nextUnlockSpan.textContent = '30 (WIN!)';
+                } else {
+                    unlockBanner.style.display = 'none';
+                }
             },
 
-            updateInventoryDisplay() {
-                document.getElementById('inv-pearls').textContent = `${this.inventory.pearls.toFixed(1)} cups`;
-                document.getElementById('inv-milk').textContent = `${this.inventory.milk.toFixed(1)} cups`;
-                document.getElementById('inv-tea').textContent = `${this.inventory.tea.toFixed(1)} cups`;
-                document.getElementById('inv-syrup').textContent = `${this.inventory.syrup.toFixed(1)} cups`;
+            formatMixedNumber(cups) {
+                // Convert cups to twelfths for exact matching
+                const twelfths = Math.round(cups * 12);
+                const whole = Math.floor(twelfths / 12);
+                const remainder = twelfths % 12;
+
+                // All possible twelfths, fully reduced
+                const fractionMap = {
+                    0: '',
+                    1: '1/12',
+                    2: '1/6',
+                    3: '1/4',
+                    4: '1/3',
+                    5: '5/12',
+                    6: '1/2',
+                    7: '7/12',
+                    8: '2/3',
+                    9: '3/4',
+                    10: '5/6',
+                    11: '11/12'
+                };
+
+                const frac = fractionMap[remainder];
+                if (frac === '') return whole.toString();
+                return whole > 0 ? `${whole} ${frac}` : frac;
             }
         };
 
-        // Allow Enter key to submit answers
+        // Enter key support
         document.addEventListener('keypress', function(e) {
             if (e.key === 'Enter') {
                 const mathAnswer = document.getElementById('math-answer');
-                const recipeAnswer = document.getElementById('recipe-answer');
                 const priceAnswer = document.getElementById('price-answer');
+                const fractionAnswer = document.getElementById('fraction-answer-input');
                 
                 if (mathAnswer && mathAnswer === document.activeElement) {
                     game.checkMathAnswer();
-                } else if (recipeAnswer && recipeAnswer === document.activeElement) {
-                    game.checkRecipeAnswer();
                 } else if (priceAnswer && priceAnswer === document.activeElement) {
                     game.checkPriceAnswer();
+                } else if (fractionAnswer && fractionAnswer === document.activeElement) {
+                    game.checkFractionAnswer();
                 }
             }
         });
